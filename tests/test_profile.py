@@ -52,6 +52,6 @@ def test_every_date_and_amount_column_is_downloaded():
 
 @pytest.mark.parametrize("number", ["508", "550"])
 def test_category_list_has_one_row_per_order_number(number):
-    with open(Path(__file__).parents[1] / "reference" / "order_categories.csv", encoding="utf-8") as file:
+    with open(Path(profile.__file__).with_name("order_categories.csv"), encoding="utf-8") as file:
         numbers = [row["order_number"] for row in csv.DictReader(file)]
     assert len(numbers) == len(set(numbers)) and number in numbers

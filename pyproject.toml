@@ -7,13 +7,16 @@ name = "property-maintenance"
 version = "0.1.0"
 description = "Overdue repairs and repair costs in New York City housing, from public data"
 requires-python = ">=3.12"
-dependencies = ["pandas>=2.2", "pyarrow>=17"]
+dependencies = ["pandas>=2.2", "pyarrow>=17"]  # not pyspark: Databricks brings its own
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pyspark>=4.0,<5", "pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+property_platform = ["order_categories.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

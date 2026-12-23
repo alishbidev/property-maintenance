@@ -68,6 +68,7 @@ From February to March 2026, cost rose by $290,969: lead paint removal $101,114,
 - **Work by the city's own staff** costs little here: $94,543 in charges in three years.
 - **17% of reported problems are marked as duplicates.** Counts of problems leave them out.
 - **Every violation has a repair category,** using the city's list of order numbers.
+- **1,018 older violations have a due date before their inspection date.** All were inspected before 2008. They count as overdue either way.
 - **Some records arrive late.** The newest violation is from 21 December, a day behind the newest complaint.
 
 ## Rules for the next stages
