@@ -44,6 +44,24 @@ class RunReport:
     finished_at: str | None = None
 
 
+def new_report(day: str) -> RunReport:
+    now = datetime.now(UTC)
+    return RunReport(now.strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:6], day, now.isoformat())
+
+
+def log_checks(report: RunReport, found: list[quality.CheckResult]) -> None:
+    for result in found:
+        report.checks.append(result.line())
+        log = LOGGER.info if result.passed else (LOGGER.error if result.severity == "error" else LOGGER.warning)
+        log("run=%s %s", report.run_id, result.line())
+
+
+def log_failure(report: RunReport, stage: str, error: Exception) -> None:
+    report.status, report.failed_stage = "failed", stage
+    report.error = f"{type(error).__name__}: {str(error).split('JVM stacktrace:')[0]}"[:2000]
+    LOGGER.error("run=%s stage=%s status=failed error=%s", report.run_id, stage, report.error)
+
+
 def loaded_days(spark: SparkSession, settings: Settings) -> list[date]:
     if not storage.table_exists(spark, settings, config.COPIES):
         return []
@@ -72,8 +90,7 @@ def catch_up(spark: SparkSession, settings: Settings, rebuild: bool = False) -> 
 
 def load(spark: SparkSession, settings: Settings, day: str, start_over: bool = False) -> RunReport:
     """Loading the newest copy again gives the same result. An older one is refused: history only moves forward."""
-    now = datetime.now(UTC)
-    report = RunReport(now.strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:6], day, now.isoformat())
+    report = new_report(day)
     copy_day, folder, stage = download.as_date(day), Path(settings.raw_dir, day), "start"
 
     @contextmanager
@@ -85,10 +102,7 @@ def load(spark: SparkSession, settings: Settings, day: str, start_over: bool = F
         LOGGER.info("run=%s stage=%s status=ok seconds=%s", report.run_id, name, report.stage_seconds[name])
 
     def gate(found: list[quality.CheckResult]) -> None:
-        for result in found:
-            report.checks.append(result.line())
-            log = LOGGER.info if result.passed else (LOGGER.error if result.severity == "error" else LOGGER.warning)
-            log("run=%s %s", report.run_id, result.line())
+        log_checks(report, found)
         quality.enforce(found)
 
     def publish(tables: dict[str, DataFrame]) -> None:
@@ -150,18 +164,16 @@ def load(spark: SparkSession, settings: Settings, day: str, start_over: bool = F
         _write_loaded_days(spark, settings, days)
         report.status = "succeeded"
     except Exception as error:  # recorded, then raised again so that the run fails visibly
-        report.status, report.failed_stage = "failed", stage
-        report.error = f"{type(error).__name__}: {str(error).split('JVM stacktrace:')[0]}"[:2000]
-        LOGGER.error("run=%s stage=%s status=failed error=%s", report.run_id, stage, report.error)
+        log_failure(report, stage, error)
         raise
     finally:
-        report.finished_at = datetime.now(UTC).isoformat()
-        _record(spark, settings, report)
+        record(spark, settings, report)
     return report
 
 
-def _record(spark: SparkSession, settings: Settings, report: RunReport) -> None:
+def record(spark: SparkSession, settings: Settings, report: RunReport) -> None:
     """A problem with the run log must not hide the load's own result."""
+    report.finished_at = datetime.now(UTC).isoformat()
     try:
         row = {k: json.dumps(v) if isinstance(v, dict | list) else v for k, v in asdict(report).items()}
         storage.append_records(spark, settings, config.RUNS, [row], ", ".join(f"{name} string" for name in row))

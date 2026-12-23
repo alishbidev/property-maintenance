@@ -17,5 +17,6 @@
 - The city shows only today's status, so the history starts on 23 December 2026.
 - Cost is the amount first agreed. The city's field for later price changes is empty.
 - The app runs on one computer, for one person. It has no user accounts.
-- There is no Azure version. It would need a paid subscription.
+- Weather comes from one station in Manhattan and arrives about two weeks late. The app has no page for it yet.
+- The Microsoft Fabric version is prepared but has not run in Fabric ([guide](FABRIC.md)). There is no other Azure version.
 - Databricks' free edition is for non-commercial use.

@@ -22,6 +22,9 @@ MONTHLY_COST = "gold_monthly_cost"
 COST_CHANGES = "gold_cost_changes"
 COPIES = "loaded_copies"
 RUNS = "pipeline_runs"
+WEATHER = "silver_weather"
+HEAT_BY_DAY = "gold_heat_by_day"
+HEAT_BY_MONTH = "gold_heat_by_month"
 
 DUE_SOON_DAYS = 30
 SETTLING_MONTHS = 6  # orders take months to finish; newer months always look too cheap (docs/DATA_REPORT.md)
@@ -29,9 +32,18 @@ SETTLING_MONTHS = 6  # orders take months to finish; newer months always look to
 
 @dataclass(frozen=True)
 class Settings:
-    env: str         # "local": Parquet folders; "databricks": Delta tables
+    env: str         # "local": Parquet folders; "databricks" and "fabric": Delta tables
     raw_dir: str     # the downloaded copies, one folder per day
-    table_root: str  # local: a folder; databricks: "catalog.schema"
+    table_root: str  # local: a folder; databricks: "catalog.schema"; fabric: "schema"
+
+    @property
+    def managed(self) -> bool:
+        """The platform keeps the tables, as Delta. Otherwise they are our own Parquet folders."""
+        return self.env != "local"
+
+    @property
+    def weather_dir(self) -> Path:
+        return Path(self.raw_dir).parent / "weather"
 
     def table_ref(self, name: str) -> str:
         return str(Path(self.table_root) / name) if self.env == "local" else f"{self.table_root}.{name}"
@@ -44,3 +56,8 @@ def local_settings(base: Path | None = None) -> Settings:
 
 def databricks_settings(catalog: str = "workspace", schema: str = "property") -> Settings:
     return Settings("databricks", f"/Volumes/{catalog}/{schema}/raw/copies", f"{catalog}.{schema}")
+
+
+def fabric_settings(schema: str = "property", files: str = "/lakehouse/default/Files") -> Settings:
+    """The lakehouse attached to the notebook. It must have been created with lakehouse schemas."""
+    return Settings("fabric", f"{files}/raw/copies", schema)

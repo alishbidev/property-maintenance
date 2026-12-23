@@ -34,11 +34,15 @@ def evidence(*lines, **changes):
 
 def test_every_quality_check_that_stops_a_load_has_exactly_one_cause(spark, settings, save_copy, monkeypatch):
     """A new check in the pipeline must be given a cause in the runbook."""
-    from property_platform import pipeline, quality
+    from small_copy import weather_text
+
+    from property_platform import pipeline, quality, weather
     ran = []
     monkeypatch.setattr(quality, "enforce", ran.extend)
     save_copy("2026-01-10")
     pipeline.load(spark, settings, "2026-01-10")
+    weather.snapshot("2026-01-10", settings.weather_dir, lambda _: weather_text({"2024-01-01": (0, 4)}))
+    weather.load(spark, settings, "2026-01-10")
     listed = [check for cause in CAUSES.values() for check in cause.checks]
     assert {check.name for check in ran if check.severity == "error"} == set(listed) and len(listed) == len(set(listed))
     assert cause_for_checks(["orders_amount_negative", "problems_status_unknown"]) == "city_new_code"

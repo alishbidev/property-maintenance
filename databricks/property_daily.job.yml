@@ -1,4 +1,4 @@
-# Downloads today's copy from the city and adds it to the tables and their history.
+# Downloads today's copy from the city and adds it to the tables and their history. Then adds the weather.
 #   databricks bundle run property_daily -t dev
 resources:
   jobs:
@@ -39,3 +39,10 @@ resources:
             package_name: property_maintenance
             entry_point: property-pipeline
             parameters: [load, --env, databricks, --catalog, "${var.catalog}", --schema, "{{job.parameters.schema}}"]
+        - task_key: weather  # last, so that a problem at the weather service never stops the city's tables
+          depends_on: [{task_key: load}]
+          environment_key: default
+          python_wheel_task:
+            package_name: property_maintenance
+            entry_point: property-pipeline
+            parameters: [weather, --env, databricks, --catalog, "${var.catalog}", --schema, "{{job.parameters.schema}}"]

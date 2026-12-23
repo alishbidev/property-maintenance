@@ -30,3 +30,4 @@ line-length = 132
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+per-file-ignores = {"fabric/*.ipynb" = ["E402"]}  # the package can only be imported after it is unpacked

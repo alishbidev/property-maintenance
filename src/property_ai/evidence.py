@@ -97,7 +97,7 @@ RECORD_COLUMNS = ["run_id", "started_at", "status", "failed_stage", "error", "ro
 
 def _schema_of(parameters: list[str]) -> str | None:
     """The schema whose run log belongs to a task, read from the task's own parameters."""
-    if not parameters or parameters[0] not in ("load", "rebuild"):  # the other steps write no run log
+    if not parameters or parameters[0] not in ("load", "weather", "rebuild"):  # the other steps write no run log
         return None
     values = dict(zip(parameters, parameters[1:], strict=False))
     catalog = values.get("--catalog", "workspace")

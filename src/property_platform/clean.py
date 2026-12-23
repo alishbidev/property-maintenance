@@ -12,6 +12,7 @@ import pyarrow as pa
 from pyspark.sql import Column, DataFrame, SparkSession
 from pyspark.sql import functions as F
 
+from property_platform import storage
 from property_platform.sources import SOURCES
 
 # Our wording for the city's codes; the city's guide doesn't explain them. A code not listed is shown as it is.
@@ -25,7 +26,7 @@ def read_source(spark: SparkSession, folder: Path | str, name: str) -> DataFrame
     """Every column as text. The files are named one by one, because listing a folder needs extra tools on Windows."""
     files = sorted(Path(folder, name).glob("part-*.csv.gz"))
     schema = ", ".join(f"`{column}` string" for column in SOURCES[name].columns)
-    return spark.read.csv([str(f) for f in files], header=True, schema=schema, enforceSchema=False, escape='"',
+    return spark.read.csv([storage.spark_path(f) for f in files], header=True, schema=schema, enforceSchema=False, escape='"',
                           mode="FAILFAST")
 
 

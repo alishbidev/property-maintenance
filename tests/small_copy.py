@@ -42,3 +42,11 @@ def save_copy(base, day, **rows):
         sources[name] = {"columns": list(source.columns), "rows": len(found),
                          "files": {part.name: hashlib.sha256(part.read_bytes()).hexdigest()}}
     (base / "raw" / day / "manifest.json").write_text(json.dumps({"day": day, "sources": sources}))
+
+
+def weather_text(days, second=None):
+    """NOAA's answer: per day (lowest, highest) in Celsius. The second station is the same unless given."""
+    lines = ["STATION,DATE,PRCP,PRCP_ATTRIBUTES,TMAX,TMAX_ATTRIBUTES,TMIN,TMIN_ATTRIBUTES"]
+    for station, found in (("USW00094728", days), ("USW00014732", second or days)):
+        lines += [f'{station},{day},0.0,",,W",{high},",,W,2400",{low},",,W"' for day, (low, high) in found.items()]
+    return "\n".join(lines) + "\n"

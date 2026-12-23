@@ -47,7 +47,15 @@ CAUSES: dict[str, Cause] = {
            for check in ("one_current_version", "equals_the_copy", "dates_in_order")),
          "overdue_by_building_equals_violations", "overdue_by_category_equals_violations",
          "overdue_by_copy_equals_violations", "overdue_from_history_equals_violations", "monthly_cost_equals_orders",
-         "cost_changes_add_up")),
+         "cost_changes_add_up", "heat_by_day_equals_problems", "heat_by_month_equals_days", "heat_changes_add_up")),
+    "weather_service": Cause(
+        "The weather from NOAA could not be used",
+        "the weather step failed while downloading or checking NOAA's data. The city's tables are not affected",
+        ("Nothing about overdue repairs or cost is wrong: they were loaded before this step.",
+         "Open https://www.ncei.noaa.gov in a browser to see whether it is up. If so, run the job again.",
+         "If a check named weather_ failed twice, compare NOAA's answer with `weather.py`."),
+        ("weather_station_and_day_unique", "weather_starts_on_the_first_day", "weather_unreadable_values",
+         "weather_impossible_temperatures", "weather_unknown_station")),
     "city_unreachable": Cause(
         "The city's website could not be reached",
         "the download failed: no connection, unknown host, time-out, or the site answered that it is busy or broken "

@@ -27,8 +27,15 @@ resources:
             package_name: property_maintenance
             entry_point: property-pipeline
             parameters: [rebuild, --env, databricks, --catalog, "${var.catalog}", --schema, "{{job.parameters.schema}}"]
-        - task_key: totals
+        - task_key: weather
           depends_on: [{task_key: rebuild}]
+          environment_key: default
+          python_wheel_task:
+            package_name: property_maintenance
+            entry_point: property-pipeline
+            parameters: [weather, --env, databricks, --catalog, "${var.catalog}", --schema, "{{job.parameters.schema}}"]
+        - task_key: totals
+          depends_on: [{task_key: weather}]
           environment_key: default
           python_wheel_task:
             package_name: property_maintenance

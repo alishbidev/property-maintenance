@@ -4,6 +4,8 @@ Which repairs are overdue in New York City housing, where, what did they cost, a
 
 On the copy of 23 December 2026: **601,774 violations overdue in 23,192 buildings**, 171,121 of them immediately hazardous. The city spent $21.7 million on completed repairs that owners didn't make, 19% of it on 11 demolitions.
 
+Weather from a second publisher, the US weather service, shows how much of a rise in heating problems is simply the cold.
+
 **Status:** complete. The pipeline runs on one computer and on Databricks, where it adds a new copy every evening. The app runs on your computer.
 
 ## Get the data
@@ -28,7 +30,9 @@ This takes about 12 minutes and 35 MB. It saves a fixed copy in `data/raw/<day>/
 .venv\Scripts\python -m property_platform load
 ```
 
-This needs Java 17 and takes one to two minutes. It builds the tables and prints the main results: overdue repairs, the buildings with the most of them, and what changed the monthly cost. To build up a history, download and load a new copy on another day.
+To add the weather afterwards, run `.venv\Scripts\python -m property_platform weather`.
+
+The load needs Java 17 and takes one to two minutes. It builds the tables and prints the main results: overdue repairs, the buildings with the most of them, and what changed the monthly cost. To build up a history, download and load a new copy on another day.
 
 ## Open the app
 
@@ -45,10 +49,11 @@ The app reads the tables on Databricks, so [set that up](docs/DATABRICKS.md) fir
 - [Pipeline guide](docs/PIPELINE.md): the steps, tables, history and checks
 - [App guide](docs/APP.md): the pages, the safeguards and the test results
 - [Run it on Databricks](docs/DATABRICKS.md): the two jobs, how to compare results, and how to remove everything
+- [Run it in Microsoft Fabric](docs/FABRIC.md): prepared, not yet run there
 - [Release checklist](docs/RELEASE_CHECKLIST.md): what to do before a new version, and the known limits
 
 ## Source and terms
 
-Data: New York City Department of Housing Preservation and Development, through [NYC Open Data](https://opendata.cityofnewyork.us/), which states "There are no restrictions on the use of Open Data." The data is not in this repository. `src/property_platform/order_categories.csv` is taken from the city's data dictionary for violations, with extra spaces removed and two columns left out.
+Data: New York City Department of Housing Preservation and Development, through [NYC Open Data](https://opendata.cityofnewyork.us/), which states "There are no restrictions on the use of Open Data." Weather: [NOAA National Centers for Environmental Information](https://www.ncei.noaa.gov/), Daily Summaries. The data is not in this repository. `src/property_platform/order_categories.csv` is taken from the city's data dictionary for violations, with extra spaces removed and two columns left out.
 
-This project is not connected to the city.
+This project is not connected to the city or to NOAA.

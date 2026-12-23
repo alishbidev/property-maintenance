@@ -17,3 +17,16 @@ jobs:
       - run: ruff check .
       - run: pytest -q --durations=5
       - run: python -m build --wheel
+  fabric:  # the same versions as Microsoft Fabric's Runtime 2.0, with real Delta tables
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.13", cache: pip}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: "21"}
+      - run: pip install -e . "pyspark==4.1.1" "delta-spark==4.2.0" pytest build
+      - run: python -m build --wheel
+      - run: sudo mkdir -p /lakehouse/default && sudo chown "$USER" /lakehouse/default  # where Fabric shows the lakehouse
+      - run: pytest -q -rs --durations=5 tests/test_fabric.py

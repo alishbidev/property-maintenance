@@ -25,6 +25,7 @@ Every row count equals the city's. No ID appears twice. All rows match a buildin
 | What falls due next? | **Yes** | 20,377 recent violations fall due in the next 30 days |
 | What did repairs cost? | **Partly** | Completed contractor orders only, at the amount first agreed |
 | Why did the cost change? | **Yes** | Leave out the newest six months, and show demolitions separately |
+| Does cold weather explain more heating problems? | **Mostly** | Count buildings, not reports, and stop where the weather data stops |
 | How has the overdue total changed over time? | **Not yet** | The city shows only today's status. Our own daily copies will build the history. |
 | How many homes are empty? | **No** | Not in the data |
 
@@ -61,6 +62,26 @@ It takes months to finish an order. About 50 to 60% of a month's orders end up c
 
 From February to March 2026, cost rose by $290,969: lead paint removal $101,114, elevators $97,548, general repairs $63,693, plumbing $34,200 and electrical work $10,565, with small changes elsewhere. The parts add up exactly.
 
+### Weather explains most heating problems
+
+The second publisher is NOAA, the US weather service: daily temperatures at Central Park since January 2024. LaGuardia Airport is used only to check them; the two differ by 0.7 degrees on average.
+
+In the heating season (October to May), buildings reporting a heating problem per day:
+
+| Average temperature of the day | Days | Buildings a day |
+| --- | --- | --- |
+| Below -5 C | 21 | 886 |
+| -5 to 0 C | 70 | 518 |
+| 0 to 5 C | 125 | 364 |
+| 5 to 10 C | 157 | 276 |
+| 10 to 15 C | 162 | 204 |
+| 15 to 20 C | 124 | 80 |
+| 20 C and above | 46 | 51 |
+
+These temperature groups explain about 72% of the differences between days. **November 2026** was 3.2 degrees warmer than the November before. That alone would usually mean 1,678 fewer; the real fall was 805. So 873 came from something else, which this data can't name.
+
+**Counting reports would have been wrong.** The city marks repeated reports as duplicates, but only about 30% are marked so far for November 2026, against 47% a year earlier. Without duplicates, reports seem to rise by 17%. Counted as buildings per day, they fell by 7%.
+
 ### Smaller points
 
 - **Later price changes are missing.** The city's guide says they exist, but the field is zero in every row, so final cost may differ.
@@ -69,6 +90,7 @@ From February to March 2026, cost rose by $290,969: lead paint removal $101,114,
 - **17% of reported problems are marked as duplicates.** Counts of problems leave them out.
 - **Every violation has a repair category,** using the city's list of order numbers.
 - **1,018 older violations have a due date before their inspection date.** All were inspected before 2008. They count as overdue either way.
+- **Weather arrives about two weeks late.** On 23 December the newest day was 6 December, so heating results end there.
 - **Some records arrive late.** The newest violation is from 21 December, a day behind the newest complaint. A second download on 23 December had 1,188 more problems than one a few hours earlier, all received before that day. The next copy picks up such rows.
 
 ## Rules for the next stages
@@ -77,7 +99,8 @@ From February to March 2026, cost rose by $290,969: lead paint removal $101,114,
 2. **Cost:** the agreed amount plus any price change, for orders marked completed, in the month the order was created. $1 orders are left out.
 3. **Cost comparisons:** settled months only, with demolitions shown separately.
 4. **Problems:** duplicates left out.
-5. **History:** keep every status we see, because the city overwrites the old one.
+5. **Heating problems:** each building counts once a day, whatever the number of reports. Only complete months are compared, with the same month a year before.
+6. **History:** keep every status we see, because the city overwrites the old one.
 
 ## Privacy
 

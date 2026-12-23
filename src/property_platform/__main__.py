@@ -2,6 +2,7 @@
 
 download  save today's copy of the city data, or go on with an unfinished one
 load      load every downloaded copy that isn't loaded yet (--day: only that one), then print the main results
+weather   download the newest weather and load it next to the heating problems (after load)
 rebuild   start the tables over from all downloaded copies
 show      print the main results
 totals    print a row count and a fingerprint per table, to compare two places
@@ -17,8 +18,8 @@ from pathlib import Path
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-from property_platform import config, download, pipeline, storage
-from property_platform.config import Settings, databricks_settings, local_settings
+from property_platform import config, download, pipeline, storage, weather
+from property_platform.config import Settings, databricks_settings, fabric_settings, local_settings
 from property_platform.spark import get_spark
 
 LEVELS = {"C": "C, immediately hazardous", "B": "B, hazardous", "A": "A, not hazardous", "I": "I, information only"}
@@ -58,13 +59,17 @@ def show(spark: SparkSession, settings: Settings) -> str:
                 .agg(F.sum("violations").alias("n")).orderBy(F.desc("n")).collect()]
     else:
         out.append("\nNo changes to show yet: that needs a second copy.")
+    if storage.table_exists(spark, settings, config.HEAT_BY_MONTH):
+        out.append(weather.show(spark, settings))
     return "\n".join(out)
 
 
 def totals(spark: SparkSession, settings: Settings) -> str:
     """Equal lines mean equal tables, whatever the order of the rows."""
     out = []
-    for name in (*pipeline.SILVER.values(), *pipeline.HISTORY.values(), *RESULTS, config.COPIES):
+    weather_tables = [name for name in (config.WEATHER, config.HEAT_BY_DAY, config.HEAT_BY_MONTH)
+                      if storage.table_exists(spark, settings, name)]
+    for name in (*pipeline.SILVER.values(), *pipeline.HISTORY.values(), *RESULTS, config.COPIES, *weather_tables):
         table = storage.read_table(spark, settings, name)
         text = F.concat_ws("|", *(F.coalesce(F.col(c).cast("string"), F.lit("(empty)")) for c in sorted(table.columns)))
         found = table.agg(F.count("*").alias("n"), F.sum(F.xxhash64(text).cast("decimal(38,0)")).alias("h")).first()
@@ -75,18 +80,18 @@ def totals(spark: SparkSession, settings: Settings) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="property-pipeline", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["download", "load", "rebuild", "show", "totals"])
+    parser.add_argument("what", choices=["download", "load", "weather", "rebuild", "show", "totals"])
     parser.add_argument("--day", help="YYYY-MM-DD")
-    parser.add_argument("--env", choices=["local", "databricks"], default="local")
+    parser.add_argument("--env", choices=["local", "databricks", "fabric"], default="local")
     parser.add_argument("--catalog", default="workspace")
     parser.add_argument("--schema", default="property")
     options = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stdout)
     logging.getLogger("py4j").setLevel(logging.WARNING)
-    on_databricks = options.env == "databricks"
-    settings = databricks_settings(options.catalog, options.schema) if on_databricks else local_settings()
+    settings = {"local": local_settings, "databricks": lambda: databricks_settings(options.catalog, options.schema),
+                "fabric": lambda: fabric_settings(options.schema)}[options.env]()
     try:
-        if on_databricks:
+        if settings.managed:
             storage.ensure_namespace(get_spark(), settings)
         if options.what == "download":
             root, day = Path(settings.raw_dir), options.day or download.today()
@@ -97,6 +102,10 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if options.what == "load" and options.day:
             pipeline.load(get_spark(), settings, options.day)
+        elif options.what == "weather":
+            day = options.day or download.today()
+            print(f"weather: {weather.snapshot(day, settings.weather_dir):,} rows saved on {day}", flush=True)
+            weather.load(get_spark(), settings, day)
         elif options.what in ("load", "rebuild"):
             pipeline.catch_up(get_spark(), settings, rebuild=options.what == "rebuild")
     except Exception as error:  # noqa: BLE001

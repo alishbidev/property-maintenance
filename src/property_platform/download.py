@@ -34,8 +34,11 @@ Fetch = Callable[[str, dict[str, str]], str]
 
 
 def fetch(dataset: str, query: dict[str, str]) -> str:
-    """One request, as CSV text. Waits and tries again when the site is busy or the connection drops."""
-    url = f"{SITE}/resource/{dataset}.csv?" + urllib.parse.urlencode({f"${k}": v for k, v in query.items()})
+    return fetch_url(f"{SITE}/resource/{dataset}.csv?" + urllib.parse.urlencode({f"${k}": v for k, v in query.items()}))
+
+
+def fetch_url(url: str) -> str:
+    """One request, as text. Waits and tries again when the site is busy or the connection drops."""
     request = urllib.request.Request(url, headers={"User-Agent": "property-maintenance", "Accept-Encoding": "gzip"})
     for attempt in range(1, TRIES + 1):
         try:
