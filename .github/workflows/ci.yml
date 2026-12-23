@@ -13,7 +13,7 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: "17"}
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,ai]"
       - run: ruff check .
       - run: pytest -q --durations=5
       - run: python -m build --wheel

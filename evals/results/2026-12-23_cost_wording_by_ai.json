@@ -1,0 +1,553 @@
+{
+ "at": "2026-12-23T17:05:44+00:00",
+ "model": "databricks-qwen3-next-80b-a3b-instruct",
+ "months": 29,
+ "worded": 25,
+ "first_try": 16,
+ "results": [
+  {
+   "month": "2026-06-01",
+   "headline": "Repair cost hardly changed: $352,943 in May 2026 and $352,932 in June 2026.",
+   "summary": "General repairs fell by $41,175, the largest driver of the change, while lead paint removal rose by $79,190. Elevator and electrical work each dropped to $0, and all other work fell by $4,400, offsetting some of the increase.",
+   "facts": [
+    "Largest driver. General repairs fell by $41,175: $271,128 before, $229,953 after.",
+    "Lead paint removal rose by $79,190: $40,529 before, $119,719 after.",
+    "Elevators fell by $24,631: $24,631 before, $0 after.",
+    "Electrical work fell by $8,995: $8,995 before, $0 after.",
+    "All other kinds of work together fell by $4,400.",
+    "By district, largest moves: Community board 5 rose by $54,061; Community board 3 fell by $34,736; Community board 4 fell by $20,669.",
+    "Completed orders: 348 before, 307 after."
+   ],
+   "tokens": 486,
+   "seconds": 0.66,
+   "rejected": []
+  },
+  {
+   "month": "2026-05-01",
+   "headline": "Repair cost fell by $272,238 (43.5%), from $625,182 in April 2026 to $352,943 in May 2026.",
+   "summary": "Lead paint removal fell by $127,434, general repairs fell by $120,985, and plumbing fell by $43,000. Elevators rose by $24,631.",
+   "facts": [
+    "Largest driver. Lead paint removal fell by $127,434: $167,964 before, $40,529 after.",
+    "General repairs fell by $120,985: $392,113 before, $271,128 after.",
+    "Plumbing fell by $43,000: $46,800 before, $3,800 after.",
+    "Elevators rose by $24,631: $0 before, $24,631 after.",
+    "All other kinds of work together fell by $5,450.",
+    "By district, largest moves: Community board 5 fell by $83,347; Community board 7 fell by $73,312; Community board 4 fell by $27,506.",
+    "Completed orders: 442 before, 348 after."
+   ],
+   "tokens": 1130,
+   "seconds": 9.37,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2026-04-01",
+   "headline": "Repair cost rose by $49,805 (8.7%), from $575,376 in March 2026 to $625,182 in April 2026.",
+   "summary": "General repairs were the largest driver, increasing by $148,391, while elevator repairs fell by $97,548, contributing to the overall $49,805 rise in repair costs. All other work decreased by $1,038, and district changes reflected shifts without adding new causes.",
+   "facts": [
+    "Largest driver. General repairs rose by $148,391: $243,722 before, $392,113 after.",
+    "Elevators fell by $97,548: $97,548 before, $0 after.",
+    "All other kinds of work together fell by $1,038.",
+    "By district, largest moves: Community board 7 rose by $54,428; Community board 8 fell by $47,112; Community board 4 rose by $40,414.",
+    "Completed orders: 335 before, 442 after."
+   ],
+   "tokens": 445,
+   "seconds": 5.57,
+   "rejected": []
+  },
+  {
+   "month": "2026-03-01",
+   "headline": "Repair cost rose by $290,970 (102.3%), from $284,407 in February 2026 to $575,376 in March 2026.",
+   "summary": "Lead paint removal rose by $101,114, elevators added $97,548, general repairs increased by $63,693, plumbing rose by $34,200, and electrical work added $10,565. All other kinds of work fell by $16,150.",
+   "facts": [
+    "Largest driver. Lead paint removal rose by $101,114: $70,638 before, $171,752 after.",
+    "Elevators rose by $97,548: $0 before, $97,548 after.",
+    "General repairs rose by $63,693: $180,029 before, $243,722 after.",
+    "Plumbing rose by $34,200: $14,800 before, $49,000 after.",
+    "Electrical work rose by $10,565: $0 before, $10,565 after.",
+    "All other kinds of work together fell by $16,150.",
+    "By district, largest moves: Community board 5 rose by $88,729; Community board 8 rose by $50,815; Community board 3 rose by $48,788.",
+    "Completed orders: 236 before, 335 after."
+   ],
+   "tokens": 1192,
+   "seconds": 11.09,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2026-02-01",
+   "headline": "Repair cost fell by $220,644 (43.7%), from $505,051 in January 2026 to $284,407 in February 2026.",
+   "summary": "General repairs fell by $103,865, lead paint removal fell by $59,400, and electrical work dropped to $0. Plumbing fell by $19,800, pest control by $9,000, and all other work by $695.",
+   "facts": [
+    "Largest driver. General repairs fell by $103,865: $283,894 before, $180,029 after.",
+    "Lead paint removal fell by $59,400: $130,038 before, $70,638 after.",
+    "Electrical work fell by $27,884: $27,884 before, $0 after.",
+    "Plumbing fell by $19,800: $34,600 before, $14,800 after.",
+    "Pest control fell by $9,000: $18,000 before, $9,000 after.",
+    "All other kinds of work together fell by $695.",
+    "By district, largest moves: Community board 6 fell by $57,861; Community board 5 fell by $41,685; Community board 7 fell by $31,525.",
+    "Completed orders: 327 before, 236 after."
+   ],
+   "tokens": 1170,
+   "seconds": 12.75,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2026-01-01",
+   "headline": "Repair cost fell by $167,237 (24.9%), from $672,288 in December 2025 to $505,051 in January 2026.",
+   "summary": "",
+   "facts": [
+    "Largest driver. Demolition fell by $295,750: $295,750 before, $0 after.",
+    "Lead paint removal rose by $70,732: $59,306 before, $130,038 after.",
+    "Electrical work rose by $25,654: $2,230 before, $27,884 after.",
+    "General repairs rose by $16,842: $267,052 before, $283,894 after.",
+    "All other kinds of work together rose by $15,285.",
+    "Demolitions are rare and expensive: 1 before, 0 after. Without them, repair cost rose by $128,513.",
+    "By district, largest moves: Community board 12 fell by $291,186; Community board 6 rose by $52,262; Community board 11 rose by $37,256.",
+    "Completed orders: 322 before, 327 after."
+   ],
+   "tokens": 1197,
+   "seconds": 12.61,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed.",
+    "Lead paint removal rose by $70,732; $128,513 is not its figure.",
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2025-12-01",
+   "headline": "Repair cost rose by $307,854 (84.5%), from $364,434 in November 2025 to $672,288 in December 2025.",
+   "summary": "The largest driver of the repair cost increase was demolition, which added $295,750; without it, repair cost rose by $12,104. Plumbing increased by $19,350 and other work rose by $8,400, while heating fell by $15,646.",
+   "facts": [
+    "Largest driver. Demolition rose by $295,750: $0 before, $295,750 after.",
+    "Plumbing rose by $19,350: $17,500 before, $36,850 after.",
+    "Heating fell by $15,646: $19,546 before, $3,900 after.",
+    "All other kinds of work together rose by $8,400.",
+    "Demolitions are rare and expensive: 0 before, 1 after. Without them, repair cost rose by $12,104.",
+    "By district, largest moves: Community board 12 rose by $330,789; Community board 2 fell by $24,315; Community board 7 rose by $17,968.",
+    "Completed orders: 305 before, 322 after."
+   ],
+   "tokens": 513,
+   "seconds": 5.37,
+   "rejected": []
+  },
+  {
+   "month": "2025-11-01",
+   "headline": "Repair cost fell by $176,507 (32.6%), from $540,941 in October 2025 to $364,434 in November 2025.",
+   "summary": "General repairs were the largest driver of the decrease, falling by $166,316; pest control fell by $16,200 and asbestos removal fell by $10,852, while lead paint removal increased by $9,187 and other work rose by $7,674.",
+   "facts": [
+    "Largest driver. General repairs fell by $166,316: $431,485 before, $265,169 after.",
+    "Pest control fell by $16,200: $16,200 before, $0 after.",
+    "Asbestos removal fell by $10,852: $10,852 before, $0 after.",
+    "Lead paint removal rose by $9,187: $52,037 before, $61,224 after.",
+    "All other kinds of work together rose by $7,674.",
+    "By district, largest moves: Community board 1 fell by $63,493; Community board 10 fell by $47,192; Community board 3 fell by $45,650.",
+    "Completed orders: 398 before, 305 after."
+   ],
+   "tokens": 1139,
+   "seconds": 12.53,
+   "rejected": [
+    "Asbestos removal fell by $10,852; $16,200 is not its figure."
+   ]
+  },
+  {
+   "month": "2025-10-01",
+   "headline": "Repair cost hardly changed: $545,126 in September 2025 and $540,941 in October 2025.",
+   "summary": "Lead paint removal fell by $154,914, the largest driver of the change. General repairs rose by $126,967, and heating, pest control, and asbestos removal also increased, partially offset by declines in other work and some districts.",
+   "facts": [
+    "Largest driver. Lead paint removal fell by $154,914: $206,951 before, $52,037 after.",
+    "General repairs rose by $126,967: $304,518 before, $431,485 after.",
+    "Heating rose by $18,067: $0 before, $18,067 after.",
+    "Pest control rose by $10,800: $5,400 before, $16,200 after.",
+    "Asbestos removal rose by $10,334: $518 before, $10,852 after.",
+    "All other kinds of work together fell by $15,440.",
+    "By district, largest moves: Community board 7 fell by $79,806; Community board 5 fell by $56,319; Community board 3 rose by $51,754.",
+    "Completed orders: 382 before, 398 after."
+   ],
+   "tokens": 517,
+   "seconds": 5.61,
+   "rejected": []
+  },
+  {
+   "month": "2025-09-01",
+   "headline": "Repair cost rose by $86,571 (18.9%), from $458,555 in August 2025 to $545,126 in September 2025.",
+   "summary": "The largest driver of the increase was lead paint removal, which rose by $145,362. This was partially offset by a $49,856 drop in heating costs and a $12,600 drop in pest control, with all other work rising slightly by $3,666.",
+   "facts": [
+    "Largest driver. Lead paint removal rose by $145,362: $61,589 before, $206,951 after.",
+    "Heating fell by $49,856: $49,856 before, $0 after.",
+    "Pest control fell by $12,600: $18,000 before, $5,400 after.",
+    "All other kinds of work together rose by $3,666.",
+    "By district, largest moves: Community board 7 rose by $57,999; Community board 3 fell by $51,016; Community board 4 rose by $38,607.",
+    "Completed orders: 391 before, 382 after."
+   ],
+   "tokens": 475,
+   "seconds": 5.66,
+   "rejected": []
+  },
+  {
+   "month": "2025-08-01",
+   "headline": "Repair cost fell by $44,776 (8.9%), from $503,332 in July 2025 to $458,555 in August 2025.",
+   "summary": "Lead paint removal was the largest driver, falling by $92,352. Heating rose by $38,706, pest control added $18,000, and plumbing increased by $13,000, partially offsetting the decline; general repairs fell by $22,242.",
+   "facts": [
+    "Largest driver. Lead paint removal fell by $92,352: $153,941 before, $61,589 after.",
+    "Heating rose by $38,706: $11,150 before, $49,856 after.",
+    "General repairs fell by $22,242: $332,057 before, $309,815 after.",
+    "Pest control rose by $18,000: $0 before, $18,000 after.",
+    "Plumbing rose by $13,000: $3,400 before, $16,400 after.",
+    "All other kinds of work together rose by $111.",
+    "By district, largest moves: Community board 3 rose by $33,154; Community board 7 fell by $28,924; Community board 8 fell by $26,720.",
+    "Completed orders: 389 before, 391 after."
+   ],
+   "tokens": 538,
+   "seconds": 5.47,
+   "rejected": []
+  },
+  {
+   "month": "2025-07-01",
+   "headline": "Repair cost fell by $157,262 (23.8%), from $660,594 in June 2025 to $503,332 in July 2025.",
+   "summary": "Demolition costs fell by $325,285 to $0. Lead paint removal rose by $97,716, general repairs rose by $81,554, and all other work fell by $11,247. Without demolitions, repair cost rose by $168,023.",
+   "facts": [
+    "Largest driver. Demolition fell by $325,285: $325,285 before, $0 after.",
+    "Lead paint removal rose by $97,716: $56,224 before, $153,941 after.",
+    "General repairs rose by $81,554: $250,503 before, $332,057 after.",
+    "All other kinds of work together fell by $11,247.",
+    "Demolitions are rare and expensive: 1 before, 0 after. Without them, repair cost rose by $168,023.",
+    "By district, largest moves: Community board 6 fell by $349,604; Community board 7 rose by $52,174; Community board 5 rose by $45,354.",
+    "Completed orders: 285 before, 389 after."
+   ],
+   "tokens": 1135,
+   "seconds": 12.58,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2025-06-01",
+   "headline": "Repair cost rose by $232,046 (54.1%), from $428,548 in May 2025 to $660,594 in June 2025.",
+   "summary": "The largest driver was demolition, which added $325,285 to repair costs; without it, repair cost fell by $93,239. Lead paint removal and general repairs also contributed, falling by $55,900 and $17,200 respectively.",
+   "facts": [
+    "Largest driver. Demolition rose by $325,285: $0 before, $325,285 after.",
+    "Lead paint removal fell by $55,900: $112,124 before, $56,224 after.",
+    "General repairs fell by $17,200: $267,703 before, $250,503 after.",
+    "All other kinds of work together fell by $20,139.",
+    "Demolitions are rare and expensive: 0 before, 1 after. Without them, repair cost fell by $93,239.",
+    "By district, largest moves: Community board 6 rose by $375,328; Community board 7 fell by $41,867; Community board 4 fell by $30,212.",
+    "Completed orders: 337 before, 285 after."
+   ],
+   "tokens": 512,
+   "seconds": 5.29,
+   "rejected": []
+  },
+  {
+   "month": "2025-05-01",
+   "headline": "Repair cost rose by $14,763 (3.6%), from $413,785 in April 2025 to $428,548 in May 2025.",
+   "summary": "Lead paint removal was the largest driver, increasing by $44,839, while general repairs fell by $24,329 and asbestos removal dropped by $15,024. Pest control rose by $14,400, and all other work together increased by $2,572.",
+   "facts": [
+    "Largest driver. Lead paint removal rose by $44,839: $67,286 before, $112,124 after.",
+    "General repairs fell by $24,329: $292,032 before, $267,703 after.",
+    "Asbestos removal fell by $15,024: $15,024 before, $0 after.",
+    "Pest control rose by $14,400: $1,800 before, $16,200 after.",
+    "STOPAG fell by $7,695: $10,655 before, $2,960 after.",
+    "All other kinds of work together rose by $2,572.",
+    "By district, largest moves: Community board 1 fell by $34,150; Community board 4 rose by $29,794; Community board 9 rose by $27,230.",
+    "Completed orders: 328 before, 337 after."
+   ],
+   "tokens": 540,
+   "seconds": 5.33,
+   "rejected": []
+  },
+  {
+   "month": "2025-04-01",
+   "headline": "Repair cost fell by $407,423 (49.6%), from $821,208 in March 2025 to $413,785 in April 2025.",
+   "summary": "Demolition costs fell by $374,453 to zero. General repairs fell by $38,375, plumbing fell by $23,932, and other work rose by $29,337. Without demolitions, repair cost fell by $32,970.",
+   "facts": [
+    "Largest driver. Demolition fell by $374,453: $374,453 before, $0 after.",
+    "General repairs fell by $38,375: $330,407 before, $292,032 after.",
+    "Plumbing fell by $23,932: $31,000 before, $7,068 after.",
+    "All other kinds of work together rose by $29,337.",
+    "Demolitions are rare and expensive: 1 before, 0 after. Without them, repair cost fell by $32,970.",
+    "By district, largest moves: Community board 1 fell by $369,119; Community board 5 fell by $48,126; Community board 3 rose by $37,242.",
+    "Completed orders: 324 before, 328 after."
+   ],
+   "tokens": 1124,
+   "seconds": 12.75,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2025-03-01",
+   "headline": "Repair cost fell by $273,855 (25.0%), from $1,095,063 in February 2025 to $821,208 in March 2025.",
+   "summary": "Repair cost fell by $273,855, led by a $72,507 drop in general repairs, with significant contributions from heating ($67,596) and lead paint removal ($64,899). Without demolitions, the drop would have been $230,226.",
+   "facts": [
+    "Largest driver. General repairs fell by $72,507: $402,914 before, $330,407 after.",
+    "Heating fell by $67,596: $70,414 before, $2,818 after.",
+    "Lead paint removal fell by $64,899: $136,610 before, $71,711 after.",
+    "Demolition fell by $43,629: $418,082 before, $374,453 after.",
+    "Asbestos removal fell by $7,694: $15,313 before, $7,619 after.",
+    "All other kinds of work together fell by $17,530.",
+    "Demolitions are rare and expensive: 1 before, 1 after. Without them, repair cost fell by $230,226.",
+    "By district, largest moves: Community board 2 fell by $470,926; Community board 1 rose by $389,172; Community board 12 fell by $83,550.",
+    "Completed orders: 355 before, 324 after."
+   ],
+   "tokens": 592,
+   "seconds": 5.82,
+   "rejected": []
+  },
+  {
+   "month": "2025-02-01",
+   "headline": "Repair cost fell by $266,725 (19.6%), from $1,361,788 in January 2025 to $1,095,063 in February 2025.",
+   "summary": "",
+   "facts": [
+    "Largest driver. Demolition fell by $155,714: $573,796 before, $418,082 after.",
+    "Lead paint removal fell by $81,680: $218,290 before, $136,610 after.",
+    "Plumbing fell by $76,737: $112,377 before, $35,640 after.",
+    "General repairs rose by $34,754: $368,160 before, $402,914 after.",
+    "Heating rose by $16,637: $53,777 before, $70,414 after.",
+    "All other kinds of work together fell by $3,986.",
+    "Demolitions are rare and expensive: 3 before, 1 after. Without them, repair cost fell by $111,011.",
+    "By district, largest moves: Community board 2 rose by $434,051; Community board 3 fell by $307,770; Community board 12 fell by $269,226.",
+    "Completed orders: 423 before, 355 after."
+   ],
+   "tokens": 1299,
+   "seconds": 12.9,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed.",
+    "The first sentence must name the largest driver: Demolition."
+   ]
+  },
+  {
+   "month": "2025-01-01",
+   "headline": "Repair cost rose by $955,496 (235.2%), from $406,292 in December 2024 to $1,361,788 in January 2025.",
+   "summary": "The largest driver of the repair cost increase was demolition, which added $573,796; without demolition, repair cost rose by $381,700. Lead paint removal and general repairs also contributed significantly, increasing by $177,629 and $130,736 respectively.",
+   "facts": [
+    "Largest driver. Demolition rose by $573,796: $0 before, $573,796 after.",
+    "Lead paint removal rose by $177,629: $40,661 before, $218,290 after.",
+    "General repairs rose by $130,736: $237,424 before, $368,160 after.",
+    "Plumbing rose by $41,617: $70,760 before, $112,377 after.",
+    "All other kinds of work together rose by $31,718.",
+    "Demolitions are rare and expensive: 0 before, 3 after. Without them, repair cost rose by $381,700.",
+    "By district, largest moves: Community board 12 rose by $321,184; Community board 3 rose by $318,256; Community board 7 rose by $76,033.",
+    "Completed orders: 250 before, 423 after."
+   ],
+   "tokens": 558,
+   "seconds": 5.28,
+   "rejected": []
+  },
+  {
+   "month": "2024-12-01",
+   "headline": "Repair cost fell by $56,752 (12.3%), from $463,044 in November 2024 to $406,292 in December 2024.",
+   "summary": "General repairs were the largest driver of the decrease, falling by $81,237. Plumbing increased by $58,460 and heating by $13,727, partially offsetting the drop. Without demolitions, repair cost still fell by $56,752.",
+   "facts": [
+    "Largest driver. General repairs fell by $81,237: $318,661 before, $237,424 after.",
+    "Plumbing rose by $58,460: $12,300 before, $70,760 after.",
+    "Lead paint removal fell by $36,772: $77,433 before, $40,661 after.",
+    "Heating rose by $13,727: $30,699 before, $44,426 after.",
+    "Asbestos removal fell by $6,911: $7,517 before, $606 after.",
+    "All other kinds of work together fell by $4,019.",
+    "By district, largest moves: Community board 12 rose by $35,434; Community board 10 fell by $26,424; Community board 7 fell by $22,598.",
+    "Completed orders: 343 before, 250 after."
+   ],
+   "tokens": 538,
+   "seconds": 5.34,
+   "rejected": []
+  },
+  {
+   "month": "2024-11-01",
+   "headline": "Repair cost fell by $798,293 (63.3%), from $1,261,337 in October 2024 to $463,044 in November 2024.",
+   "summary": "",
+   "facts": [
+    "Largest driver. Demolition fell by $424,411: $424,411 before, $0 after.",
+    "General repairs fell by $263,844: $582,505 before, $318,661 after.",
+    "Lead paint removal fell by $64,187: $141,620 before, $77,433 after.",
+    "All other kinds of work together fell by $45,851.",
+    "Demolitions are rare and expensive: 1 before, 0 after. Without them, repair cost fell by $373,882.",
+    "By district, largest moves: Community board 12 fell by $459,110; Community board 4 fell by $99,863; Community board 6 fell by $68,558.",
+    "Completed orders: 495 before, 343 after."
+   ],
+   "tokens": 1109,
+   "seconds": 12.43,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed.",
+    "The first sentence must name the largest driver: Demolition."
+   ]
+  },
+  {
+   "month": "2024-10-01",
+   "headline": "Repair cost rose by $589,642 (87.8%), from $671,694 in September 2024 to $1,261,337 in October 2024.",
+   "summary": "The largest driver of the repair cost increase was demolition, which added $424,411; without it, repair cost rose by $165,232. General repairs and heating also contributed, increasing by $59,427 and $48,781 respectively.",
+   "facts": [
+    "Largest driver. Demolition rose by $424,411: $0 before, $424,411 after.",
+    "General repairs rose by $59,427: $523,078 before, $582,505 after.",
+    "Heating rose by $48,781: $0 before, $48,781 after.",
+    "Lead paint removal rose by $28,100: $113,520 before, $141,620 after.",
+    "Plumbing rose by $22,900: $2,400 before, $25,300 after.",
+    "All other kinds of work together rose by $6,023.",
+    "Demolitions are rare and expensive: 0 before, 1 after. Without them, repair cost rose by $165,232.",
+    "By district, largest moves: Community board 12 rose by $408,162; Community board 7 rose by $49,123; Community board 6 rose by $45,457.",
+    "Completed orders: 436 before, 495 after."
+   ],
+   "tokens": 574,
+   "seconds": 5.68,
+   "rejected": []
+  },
+  {
+   "month": "2024-09-01",
+   "headline": "Repair cost rose by $73,897 (12.4%), from $597,798 in August 2024 to $671,694 in September 2024.",
+   "summary": "General repairs were the largest driver, increasing by $170,597, while heating repairs fell by $139,472 to zero, offsetting much of the rise. Lead paint and asbestos removal also contributed, adding $45,152 and $21,956 respectively.",
+   "facts": [
+    "Largest driver. General repairs rose by $170,597: $352,481 before, $523,078 after.",
+    "Heating fell by $139,472: $139,472 before, $0 after.",
+    "Lead paint removal rose by $45,152: $68,368 before, $113,520 after.",
+    "Asbestos removal rose by $21,956: $662 before, $22,618 after.",
+    "Electrical work fell by $10,446: $12,445 before, $1,999 after.",
+    "All other kinds of work together fell by $13,890.",
+    "By district, largest moves: Community board 5 rose by $120,961; Community board 3 fell by $118,346; Community board 4 rose by $52,328.",
+    "Completed orders: 315 before, 436 after."
+   ],
+   "tokens": 543,
+   "seconds": 5.65,
+   "rejected": []
+  },
+  {
+   "month": "2024-08-01",
+   "headline": "Repair cost fell by $78,152 (11.6%), from $675,950 in July 2024 to $597,798 in August 2024.",
+   "summary": "General repairs were the largest driver of the decrease, falling by $138,111. This was partially offset by a $138,422 increase in heating costs, while asbestos removal, elevators, and plumbing also contributed to the decline.",
+   "facts": [
+    "Largest driver. General repairs fell by $138,111: $490,592 before, $352,481 after.",
+    "Heating rose by $138,422: $1,050 before, $139,472 after.",
+    "Asbestos removal fell by $29,538: $30,200 before, $662 after.",
+    "Elevators fell by $29,500: $29,500 before, $0 after.",
+    "Plumbing fell by $17,840: $28,000 before, $10,160 after.",
+    "All other kinds of work together fell by $1,585.",
+    "By district, largest moves: Community board 5 fell by $134,025; Community board 3 rose by $54,870; Community board 6 rose by $30,964.",
+    "Completed orders: 378 before, 315 after."
+   ],
+   "tokens": 526,
+   "seconds": 5.44,
+   "rejected": []
+  },
+  {
+   "month": "2024-07-01",
+   "headline": "Repair cost hardly changed: $682,262 in June 2024 and $675,950 in July 2024.",
+   "summary": "Lead paint removal was the largest driver, falling by $41,091; asbestos removal rose by $29,804 and elevators rose by $29,500, partially offsetting the decline. Repair cost barely changed overall, from $682,262 to $675,950.",
+   "facts": [
+    "Largest driver. Lead paint removal fell by $41,091: $124,304 before, $83,213 after.",
+    "Asbestos removal rose by $29,804: $396 before, $30,200 after.",
+    "Elevators rose by $29,500: $0 before, $29,500 after.",
+    "Plumbing fell by $17,800: $45,800 before, $28,000 after.",
+    "General repairs fell by $8,281: $498,873 before, $490,592 after.",
+    "All other kinds of work together rose by $1,556.",
+    "By district, largest moves: Community board 6 fell by $70,606; Community board 3 rose by $46,388; Community board 7 fell by $37,278.",
+    "Completed orders: 385 before, 378 after."
+   ],
+   "tokens": 1184,
+   "seconds": 12.35,
+   "rejected": [
+    "Elevators rose by $29,500; $29,804 is not its figure."
+   ]
+  },
+  {
+   "month": "2024-06-01",
+   "headline": "Repair cost fell by $39,537 (5.5%), from $721,799 in May 2024 to $682,262 in June 2024.",
+   "summary": "Lead paint removal fell by $26,092, and general repairs fell by $16,773; plumbing rose by $16,050, asbestos removal fell by $8,002, and heating fell by $7,750.",
+   "facts": [
+    "Largest driver. Lead paint removal fell by $26,092: $150,396 before, $124,304 after.",
+    "General repairs fell by $16,773: $515,646 before, $498,873 after.",
+    "Plumbing rose by $16,050: $29,750 before, $45,800 after.",
+    "Asbestos removal fell by $8,002: $8,398 before, $396 after.",
+    "Heating fell by $7,750: $7,750 before, $0 after.",
+    "All other kinds of work together rose by $3,030.",
+    "By district, largest moves: Community board 5 rose by $66,735; Community board 12 fell by $39,222; Community board 10 fell by $36,696.",
+    "Completed orders: 439 before, 385 after."
+   ],
+   "tokens": 1206,
+   "seconds": 12.74,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2024-05-01",
+   "headline": "Repair cost rose by $94,336 (15.0%), from $627,462 in April 2024 to $721,799 in May 2024.",
+   "summary": "Lead paint removal was the largest driver, increasing by $96,135. General repairs and plumbing also rose, by $37,748 and $18,590 respectively, while asbestos removal and pest control fell, offsetting part of the increase.",
+   "facts": [
+    "Largest driver. Lead paint removal rose by $96,135: $54,261 before, $150,396 after.",
+    "Asbestos removal fell by $42,862: $51,260 before, $8,398 after.",
+    "General repairs rose by $37,748: $477,898 before, $515,646 after.",
+    "Pest control fell by $21,900: $29,100 before, $7,200 after.",
+    "Plumbing rose by $18,590: $11,160 before, $29,750 after.",
+    "All other kinds of work together rose by $6,625.",
+    "By district, largest moves: Community board 5 fell by $135,485; Community board 7 rose by $50,140; Community board 3 rose by $36,610.",
+    "Completed orders: 412 before, 439 after."
+   ],
+   "tokens": 536,
+   "seconds": 5.44,
+   "rejected": []
+  },
+  {
+   "month": "2024-04-01",
+   "headline": "Repair cost fell by $629,856 (50.1%), from $1,257,318 in March 2024 to $627,462 in April 2024.",
+   "summary": "",
+   "facts": [
+    "Largest driver. Demolition fell by $732,339: $732,339 before, $0 after.",
+    "General repairs rose by $120,881: $357,017 before, $477,898 after.",
+    "Lead paint removal fell by $47,510: $101,772 before, $54,261 after.",
+    "Asbestos removal rose by $40,464: $10,796 before, $51,260 after.",
+    "All other kinds of work together fell by $11,351.",
+    "Demolitions are rare and expensive: 2 before, 0 after. Without them, repair cost rose by $102,483.",
+    "By district, largest moves: Community board 1 fell by $383,524; Community board 11 fell by $341,140; Community board 5 rose by $132,912.",
+    "Completed orders: 300 before, 412 after."
+   ],
+   "tokens": 1278,
+   "seconds": 11.45,
+   "rejected": [
+    "Lead paint removal moved the same way as the total, so it did not offset it.",
+    "The records do not show 'due to'. Say only what changed.",
+    "The records do not show 'because'. Say only what changed."
+   ]
+  },
+  {
+   "month": "2024-03-01",
+   "headline": "Repair cost rose by $519,738 (70.5%), from $737,580 in February 2024 to $1,257,318 in March 2024.",
+   "summary": "The largest driver was demolition, which added $732,339 to repair costs; without it, repair cost fell by $212,600. General repairs and heating each decreased, offsetting some of the increase, while other work rose slightly.",
+   "facts": [
+    "Largest driver. Demolition rose by $732,339: $0 before, $732,339 after.",
+    "General repairs fell by $187,324: $544,341 before, $357,017 after.",
+    "Heating fell by $39,425: $39,425 before, $0 after.",
+    "All other kinds of work together rose by $14,148.",
+    "Demolitions are rare and expensive: 0 before, 2 after. Without them, repair cost fell by $212,600.",
+    "By district, largest moves: Community board 1 rose by $377,743; Community board 11 rose by $329,686; Community board 5 fell by $213,139.",
+    "Completed orders: 314 before, 300 after."
+   ],
+   "tokens": 504,
+   "seconds": 7.58,
+   "rejected": []
+  },
+  {
+   "month": "2024-02-01",
+   "headline": "Repair cost fell by $962,742 (56.6%), from $1,700,322 in January 2024 to $737,580 in February 2024.",
+   "summary": "Demolition costs dropped from $944,968 to $0. Plumbing fell by $104,310, heating by $60,267, and other work by $5,194, while general repairs rose by $87,778 and lead paint removal by $64,220. Without demolitions, repair cost fell by $17,774.",
+   "facts": [
+    "Largest driver. Demolition fell by $944,968: $944,968 before, $0 after.",
+    "Plumbing fell by $104,310: $127,940 before, $23,630 after.",
+    "General repairs rose by $87,778: $456,563 before, $544,341 after.",
+    "Lead paint removal rose by $64,220: $52,574 before, $116,794 after.",
+    "Heating fell by $60,267: $99,692 before, $39,425 after.",
+    "All other kinds of work together fell by $5,194.",
+    "Demolitions are rare and expensive: 1 before, 0 after. Without them, repair cost fell by $17,774.",
+    "By district, largest moves: Community board 5 fell by $744,774; Community board 4 fell by $99,044; Community board 3 fell by $61,914.",
+    "Completed orders: 446 before, 314 after."
+   ],
+   "tokens": 1295,
+   "seconds": 8.06,
+   "rejected": [
+    "The records do not show 'due to'. Say only what changed."
+   ]
+  }
+ ]
+}
