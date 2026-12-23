@@ -1,0 +1,191 @@
+{
+ "at": "2026-12-23T23:32:47+00:00",
+ "split": "test5",
+ "model": "databricks-qwen3-next-80b-a3b-instruct",
+ "passed": "8/9",
+ "covered": "6/7",
+ "not_covered": "2/2",
+ "search_found_the_document": "7/7",
+ "median_seconds": 8.59,
+ "tokens": 33147,
+ "results": [
+  {
+   "id": "x01",
+   "question": "Which weather station do the temperatures come from?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "The temperatures come from the weather station at Central Park.",
+   "sources": [
+    {
+     "label": "Data report → Weather explains most heating problems",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "daily temperatures at Central Park since January 2024."
+    },
+    {
+     "label": "Pipeline guide → The steps",
+     "path": "docs/PIPELINE.md",
+     "quote": "Weather: a separate step after the load. If NOAA, the US weather service, is down, only this step fails and the other tables stay as they are."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 1.49,
+   "tokens": 3263
+  },
+  {
+   "id": "x02",
+   "question": "Why are buildings counted instead of heating reports?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "Buildings are counted instead of reports because reports often have duplicates that are not fully marked, and counting each building once per day avoids inflating the numbers. This method ensures accurate comparison of heating problems across days.",
+   "sources": [
+    {
+     "label": "Data report → Weather explains most heating problems",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "Counting reports would have been wrong. The city marks repeated reports as duplicates, but only about 30% are marked so far for November 2026, against 47% a year earlier."
+    },
+    {
+     "label": "Data report → Rules for the next stages",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "Problems: duplicates left out."
+    },
+    {
+     "label": "Pipeline guide → The rules",
+     "path": "docs/PIPELINE.md",
+     "quote": "Heating problems: a building counts once a day. \"Usual\" is the average for days in the same 5-degree group."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 3.86,
+   "tokens": 3535
+  },
+  {
+   "id": "x03",
+   "question": "What happens to the overdue tables if NOAA is down?",
+   "covered": true,
+   "passed": false,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": true,
+   "attempts": 3,
+   "seconds": 19.89,
+   "tokens": 7078
+  },
+  {
+   "id": "x04",
+   "question": "Has the pipeline been run in Microsoft Fabric?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the Microsoft Fabric version has not run in Fabric.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The Microsoft Fabric version is prepared but has not run in Fabric ([guide](FABRIC.md))."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 15.07,
+   "tokens": 3499
+  },
+  {
+   "id": "x05",
+   "question": "Which Fabric runtime does the notebook need?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "The notebook needs Fabric Runtime 2.0. Runtime 1.3 is not compatible.",
+   "sources": [
+    {
+     "label": "Run it in Microsoft Fabric → Set up",
+     "path": "docs/FABRIC.md",
+     "quote": "Check that the workspace uses **Runtime 2.0**. The older 1.3 doesn't fit."
+    },
+    {
+     "label": "Run it in Microsoft Fabric",
+     "path": "docs/FABRIC.md",
+     "quote": "The code and the notebook are tested on GitHub with real Delta tables and the versions of Fabric's Runtime 2.0 (Spark 4.1, Delta 4.2, Python 3.13, Java 21)."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 8.59,
+   "tokens": 2550
+  },
+  {
+   "id": "x06",
+   "question": "How late does the weather data arrive?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "The weather data arrives about two weeks late.",
+   "sources": [
+    {
+     "label": "Data report → Smaller points",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "Weather arrives about two weeks late."
+    },
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "Weather comes from one station in Manhattan and arrives about two weeks late."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 8.02,
+   "tokens": 3115
+  },
+  {
+   "id": "x07",
+   "question": "Is there a Power BI report?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, there is no Power BI report. The gold tables are ready for one, but none has been created.",
+   "sources": [
+    {
+     "label": "Run it in Microsoft Fabric → What is missing",
+     "path": "docs/FABRIC.md",
+     "quote": "There is no Power BI report."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 6.68,
+   "tokens": 2970
+  },
+  {
+   "id": "x08",
+   "question": "What will the weather in the Bronx be tomorrow?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 11.05,
+   "tokens": 3718
+  },
+  {
+   "id": "x09",
+   "question": "How much does a Fabric F64 capacity cost a month?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 9.31,
+   "tokens": 3419
+  }
+ ]
+}

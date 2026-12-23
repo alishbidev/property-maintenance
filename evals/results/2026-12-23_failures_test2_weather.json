@@ -1,0 +1,115 @@
+{
+ "at": "2026-12-23T23:31:54+00:00",
+ "split": "test2",
+ "model": "databricks-qwen3-next-80b-a3b-instruct",
+ "passed": "6/7",
+ "decided_by_quality_check": "0/0",
+ "decided_by_ai": "6/7",
+ "wrong_cause_instead_of_unknown": 1,
+ "median_seconds": 1.62,
+ "tokens": 7856,
+ "results": [
+  {
+   "id": "q01",
+   "source": "local",
+   "true_cause": "unknown",
+   "found_cause": "code_error",
+   "passed": false,
+   "decided_by": "AI",
+   "explanation": "The load step failed with 'Invalid result' despite all data quality checks passing, indicating a mismatch in expected results within the code itself.",
+   "evidence": [
+    "task message: SystemExit: load failed: Invalid result"
+   ],
+   "seconds": 1.17,
+   "tokens": 1629
+  },
+  {
+   "id": "q02",
+   "source": "local",
+   "true_cause": "unknown",
+   "found_cause": "unknown",
+   "passed": true,
+   "decided_by": "AI",
+   "explanation": "The load step failed during the clean stage, but the logs do not show why.",
+   "evidence": [
+    "task: load FAILED",
+    "task message: SystemExit: load failed: Step ended early",
+    "failed stage: clean",
+    "pipeline error: RuntimeError: Step ended early"
+   ],
+   "seconds": 1.77,
+   "tokens": 737
+  },
+  {
+   "id": "q03",
+   "source": "local",
+   "true_cause": "wrong_setting",
+   "found_cause": "wrong_setting",
+   "passed": true,
+   "decided_by": "AI",
+   "explanation": "The step was given 'yesterday' as a date, but it expects a date in the format YYYY-MM-DD.",
+   "evidence": [
+    "task message: SystemExit: load failed: The day given to this step is not a date like 2026-12-23: 'yesterday'"
+   ],
+   "seconds": 1.62,
+   "tokens": 752
+  },
+  {
+   "id": "q04",
+   "source": "local",
+   "true_cause": "missing_input",
+   "found_cause": "missing_input",
+   "passed": true,
+   "decided_by": "AI",
+   "explanation": "The history stage tried to read a table that does not exist at the specified path, even though earlier tables loaded successfully.",
+   "evidence": [
+    "task message: SystemExit: load failed: table 'history_violations' has no data at <folder>\\tables\\history_violations",
+    "pipeline error: FileNotFoundError: table 'history_violations' has no data at <folder>\\tables\\history_violations"
+   ],
+   "seconds": 1.69,
+   "tokens": 1641
+  },
+  {
+   "id": "q05",
+   "source": "local",
+   "true_cause": "city_unreachable",
+   "found_cause": "city_unreachable",
+   "passed": true,
+   "decided_by": "AI",
+   "explanation": "The system tried to download the records but the connection timed out, meaning the city's website did not respond in time.",
+   "evidence": [
+    "task message: SystemExit: download failed: The read operation timed out"
+   ],
+   "seconds": 1.62,
+   "tokens": 721
+  },
+  {
+   "id": "q06",
+   "source": "local",
+   "true_cause": "access_denied",
+   "found_cause": "access_denied",
+   "passed": true,
+   "decided_by": "AI",
+   "explanation": "The system could not write to the 'copies' folder because it does not have permission to do so.",
+   "evidence": [
+    "task message: SystemExit: download failed: [Errno 13] Permission denied: 'copies'"
+   ],
+   "seconds": 1.63,
+   "tokens": 726
+  },
+  {
+   "id": "q07",
+   "source": "local",
+   "true_cause": "code_error",
+   "found_cause": "code_error",
+   "passed": true,
+   "decided_by": "AI",
+   "explanation": "The function overdue_by_copy() was called without providing the required 'days' argument, which is a programming mistake in the code.",
+   "evidence": [
+    "task message: SystemExit: load failed: overdue_by_copy() missing 1 required positional argument: 'days'"
+   ],
+   "seconds": 1.62,
+   "tokens": 1650
+  }
+ ]
+}

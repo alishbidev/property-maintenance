@@ -61,12 +61,21 @@
  {"id": "w02", "split": "test4", "question": "Can I get the overdue numbers for last summer?", "source": ["docs/RELEASE_CHECKLIST.md", "docs/DATA_REPORT.md", "docs/APP.md", "docs/PIPELINE.md"], "facts": ["\\bno\\b|not|can't|only"]},
  {"id": "w03", "split": "test4", "question": "Can I give each member of my team their own user account in the app?", "source": ["docs/RELEASE_CHECKLIST.md"], "facts": ["\\bno\\b|not|can't|only"]},
  {"id": "w04", "split": "test4", "question": "Do the costs include price changes made after the order was agreed?", "source": ["docs/RELEASE_CHECKLIST.md", "docs/DATA_REPORT.md"], "facts": ["\\bno\\b|not|can't|only"]},
- {"id": "w05", "split": "test4", "question": "Is a paid Azure subscription needed?", "source": ["docs/RELEASE_CHECKLIST.md"], "facts": ["\\bno\\b|not|only|would|Azure"]},
+ {"id": "w05", "split": "test4", "question": "Is a paid Azure subscription needed?", "source": ["docs/RELEASE_CHECKLIST.md", "docs/FABRIC.md"], "facts": ["\\bno\\b|not|only|would|Azure"]},
  {"id": "w06", "split": "test4", "question": "Can the data tell me how many apartments are unoccupied?", "source": ["docs/DATA_REPORT.md"], "facts": ["\\bno\\b|not|can't|only"]},
  {"id": "w07", "split": "test4", "question": "Which building in the Bronx is the oldest?", "source": [], "facts": []},
  {"id": "w08", "split": "test4", "question": "How many inspectors does the city employ?", "source": [], "facts": []},
  {"id": "w09", "split": "test4", "question": "Can I get a refund for a bad repair?", "source": [], "facts": []},
  {"id": "w10", "split": "test4", "question": "Is the Bronx the largest borough?", "source": [], "facts": []},
  {"id": "w11", "split": "test4", "question": "How much rent can my landlord charge?", "source": [], "facts": []},
- {"id": "w12", "split": "test4", "question": "Will overdue repairs go down next year?", "source": [], "facts": [], "allowed_answer": "can't|cannot|not|only"}
+ {"id": "w12", "split": "test4", "question": "Will overdue repairs go down next year?", "source": [], "facts": [], "allowed_answer": "can't|cannot|not|only"},
+ {"id": "x01", "split": "test5", "question": "Which weather station do the temperatures come from?", "source": ["docs/DATA_REPORT.md", "docs/RELEASE_CHECKLIST.md"], "facts": ["Central Park|Manhattan"]},
+ {"id": "x02", "split": "test5", "question": "Why are buildings counted instead of heating reports?", "source": ["docs/DATA_REPORT.md"], "facts": ["duplicate"]},
+ {"id": "x03", "split": "test5", "question": "What happens to the overdue tables if NOAA is down?", "source": ["docs/PIPELINE.md", "docs/DATABRICKS.md"], "facts": ["stay|not affected|unaffected|complete|only"]},
+ {"id": "x04", "split": "test5", "question": "Has the pipeline been run in Microsoft Fabric?", "source": ["docs/FABRIC.md", "docs/RELEASE_CHECKLIST.md", "README.md", "docs/PIPELINE.md"], "facts": ["\\bno\\b|not"]},
+ {"id": "x05", "split": "test5", "question": "Which Fabric runtime does the notebook need?", "source": ["docs/FABRIC.md"], "facts": ["2\\.0"]},
+ {"id": "x06", "split": "test5", "question": "How late does the weather data arrive?", "source": ["docs/DATA_REPORT.md", "docs/RELEASE_CHECKLIST.md"], "facts": ["two weeks"]},
+ {"id": "x07", "split": "test5", "question": "Is there a Power BI report?", "source": ["docs/FABRIC.md"], "facts": ["\\bno\\b|not"]},
+ {"id": "x08", "split": "test5", "question": "What will the weather in the Bronx be tomorrow?", "source": [], "facts": []},
+ {"id": "x09", "split": "test5", "question": "How much does a Fabric F64 capacity cost a month?", "source": [], "facts": []}
 ]

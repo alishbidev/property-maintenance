@@ -99,10 +99,12 @@ All questions, failures and answers are in `evals/`.
 | Second set | 6 of 10 | 9 of 10 |
 | Third set | 10 of 14 | 13 of 14 |
 | Fourth set, written for the final version | **12 of 12** | |
+| Fifth set, about the weather and Fabric guides | **8 of 9** | |
 
+- **After the weather and Fabric guides were added,** all sets were scored again: 25 of 26, 8 of 10, 13 of 14 and 12 of 12. The second set lost one. The failed runs page, which got one new cause, kept its scores.
 - **What went wrong at first:** the page said "the documents don't cover that" to questions whose answer is "no, that is a stated limit", such as whether Queens is included. Two fixes failed on the next set. The third worked: the AI looks at the stated limits separately, and code accepts its "no" only with a correct quote.
 - **What remains:** it still misses some questions about older months. One "no" was right but gave the wrong reason. Read the quote.
-- **It never answered a question that the documents don't cover,** in 24 such questions.
+- **It never answered a question that the documents don't cover,** in 26 such questions.
 
 This section is left out of the page's own search, because it describes the test questions.
 

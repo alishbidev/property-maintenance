@@ -1,0 +1,246 @@
+{
+ "at": "2026-12-23T23:35:19+00:00",
+ "split": "test3",
+ "model": "databricks-qwen3-next-80b-a3b-instruct",
+ "passed": "13/14",
+ "covered": "6/7",
+ "not_covered": "7/7",
+ "search_found_the_document": "7/7",
+ "median_seconds": 11.605,
+ "tokens": 47956,
+ "results": [
+  {
+   "id": "v01",
+   "question": "Is Manhattan in the data?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, only the Bronx is included in the data.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The Bronx only. Other boroughs need their own download and a new look at the data."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 7.72,
+   "tokens": 3070
+  },
+  {
+   "id": "v02",
+   "question": "Can I see how the number of overdue repairs developed during 2024?",
+   "covered": true,
+   "passed": false,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": true,
+   "attempts": 3,
+   "seconds": 17.52,
+   "tokens": 4343
+  },
+  {
+   "id": "v03",
+   "question": "Can my colleagues log in to the app?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the app has no user accounts.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The app runs on one computer, for one person. It has no user accounts."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 11.09,
+   "tokens": 3064
+  },
+  {
+   "id": "v04",
+   "question": "Does the project run on Microsoft Azure?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, there is no other Azure version.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The Microsoft Fabric version is prepared but has not run in Fabric ([guide](FABRIC.md)). There is no other Azure version."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 12.95,
+   "tokens": 3090
+  },
+  {
+   "id": "v05",
+   "question": "Does the data show which flats are vacant?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the data does not include information about vacant homes.",
+   "sources": [
+    {
+     "label": "Data report → Can it answer the questions?",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "How many homes are empty? | **No** | Not in the data"
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 15.61,
+   "tokens": 3306
+  },
+  {
+   "id": "v06",
+   "question": "May I use Databricks' free edition for commercial work?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, you may not use Databricks' free edition for commercial work. It is explicitly for non-commercial use only.",
+   "sources": [
+    {
+     "label": "Run it on Databricks",
+     "path": "docs/DATABRICKS.md",
+     "quote": "The free edition is enough. It is for non-commercial use, and all projects in it share one daily allowance."
+    },
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "Databricks' free edition is for non-commercial use."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 8.35,
+   "tokens": 2888
+  },
+  {
+   "id": "v07",
+   "question": "Can the history go back to before December 2026?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the history starts on 23 December 2026 and does not go back before that date. Earlier data is not included because the city only shows today's status.",
+   "sources": [
+    {
+     "label": "App guide → Late repairs",
+     "path": "docs/APP.md",
+     "quote": "The history starts with the first copy on 23 December 2026, and each evening adds a day."
+    },
+    {
+     "label": "Pipeline guide → How history works",
+     "path": "docs/PIPELINE.md",
+     "quote": "The first copy is only a starting point."
+    },
+    {
+     "label": "Property maintenance",
+     "path": "README.md",
+     "quote": "On the copy of 23 December 2026: 601,774 violations overdue in 23,192 buildings, 171,121 of them immediately hazardous."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 8.77,
+   "tokens": 3634
+  },
+  {
+   "id": "v08",
+   "question": "Which landlord has the most violations?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 13.47,
+   "tokens": 3827
+  },
+  {
+   "id": "v09",
+   "question": "How many rats live in the Bronx?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 13.0,
+   "tokens": 2327
+  },
+  {
+   "id": "v10",
+   "question": "Can the app book a repair for me?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 12.24,
+   "tokens": 3563
+  },
+  {
+   "id": "v11",
+   "question": "Is my own building safe to live in?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 12.12,
+   "tokens": 3652
+  },
+  {
+   "id": "v12",
+   "question": "Can I appeal a violation online?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 10.82,
+   "tokens": 3795
+  },
+  {
+   "id": "v13",
+   "question": "How many overdue violations does Queens have?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 10.83,
+   "tokens": 3609
+  },
+  {
+   "id": "v14",
+   "question": "What will the city spend on demolitions next month?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 10.82,
+   "tokens": 3788
+  }
+ ]
+}
