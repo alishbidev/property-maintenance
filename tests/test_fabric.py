@@ -66,7 +66,7 @@ def test_same_tables_as_on_a_computer(spark, tmp_path):
     assert kind.format == "delta"
 
 
-def test_the_notebook_runs_from_the_wheel_and_a_failure_is_not_hidden(spark, tmp_path, monkeypatch):
+def test_the_notebook_runs_from_the_wheel_and_a_failure_is_not_hidden(spark, tmp_path, monkeypatch, request):
     lakehouse = Path("/lakehouse/default")
     if not os.access(lakehouse if lakehouse.exists() else "/", os.W_OK):
         pytest.skip("needs a writable /lakehouse/default")
@@ -76,7 +76,10 @@ def test_the_notebook_runs_from_the_wheel_and_a_failure_is_not_hidden(spark, tmp
     shutil.copy(next((ROOT / "dist").glob("*.whl")), files / "wheels")
     fill(tmp_path)
     shutil.copytree(tmp_path / "raw", files / "raw" / "copies")
-    monkeypatch.chdir(lakehouse)  # Spark is given "Files/...", which Fabric looks up in the attached lakehouse
+    # Spark is given "Files/...", which Fabric looks up in the attached lakehouse. Here Spark looks in the folder it started in.
+    link = Path(spark._jvm.java.lang.System.getProperty("user.dir"), "Files")
+    link.symlink_to(files)
+    request.addfinalizer(link.unlink)
     cells = ["".join(c["source"]) for c in json.loads((ROOT / "fabric" / "property_daily.ipynb").read_text("utf-8"))["cells"]
              if c["cell_type"] == "code"]
     monkeypatch.setattr(sys, "path", list(sys.path))
