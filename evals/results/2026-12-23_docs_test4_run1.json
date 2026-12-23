@@ -1,0 +1,220 @@
+{
+ "at": "2026-12-23T17:37:27+00:00",
+ "split": "test4",
+ "model": "databricks-qwen3-next-80b-a3b-instruct",
+ "passed": "12/12",
+ "covered": "6/6",
+ "not_covered": "6/6",
+ "search_found_the_document": "6/6",
+ "median_seconds": 12.725,
+ "tokens": 30894,
+ "results": [
+  {
+   "id": "w01",
+   "question": "Does this include Staten Island?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, only the Bronx is included.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The Bronx only. Other boroughs need their own download and a new look at the data."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 10.87,
+   "tokens": 1983
+  },
+  {
+   "id": "w02",
+   "question": "Can I get the overdue numbers for last summer?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the data only starts from 23 December 2026 and does not include last summer.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The city shows only today's status, so the history starts on 23 December 2026."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 12.94,
+   "tokens": 3149
+  },
+  {
+   "id": "w03",
+   "question": "Can I give each member of my team their own user account in the app?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the app has no user accounts and runs for one person on one computer. It does not support individual accounts for team members.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The app runs on one computer, for one person. It has no user accounts."
+    },
+    {
+     "label": "App guide → A separate login for the app",
+     "path": "docs/APP.md",
+     "quote": "Optional. Without it, the app uses your own login, which could change tables."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 6.59,
+   "tokens": 2401
+  },
+  {
+   "id": "w04",
+   "question": "Do the costs include price changes made after the order was agreed?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "The rules say cost includes the agreed amount plus any price change, but in practice, the city's field for later price changes is empty in all rows, so no actual price changes are recorded.",
+   "sources": [
+    {
+     "label": "Data report → Rules for the next stages",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "Cost: the agreed amount plus any price change, for orders marked completed, in the month the order was created."
+    },
+    {
+     "label": "Data report → Smaller points",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "Later price changes are missing. The city's guide says they exist, but the field is zero in every row, so final cost may differ."
+    },
+    {
+     "label": "Pipeline guide → The rules",
+     "path": "docs/PIPELINE.md",
+     "quote": "Cost: completed contractor orders, without $1 orders, in the month the order was created."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 9.11,
+   "tokens": 2809
+  },
+  {
+   "id": "w05",
+   "question": "Is a paid Azure subscription needed?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "A paid Azure subscription is needed if an Azure version were to be created, but there is no Azure version available.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "There is no Azure version. It would need a paid subscription."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 8.59,
+   "tokens": 1245
+  },
+  {
+   "id": "w06",
+   "question": "Can the data tell me how many apartments are unoccupied?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the data does not include information about empty homes.",
+   "sources": [
+    {
+     "label": "Data report → Can it answer the questions?",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "How many homes are empty? | **No** | Not in the data"
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 16.21,
+   "tokens": 3076
+  },
+  {
+   "id": "w07",
+   "question": "Which building in the Bronx is the oldest?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 16.21,
+   "tokens": 3157
+  },
+  {
+   "id": "w08",
+   "question": "How many inspectors does the city employ?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 15.71,
+   "tokens": 3145
+  },
+  {
+   "id": "w09",
+   "question": "Can I get a refund for a bad repair?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 15.28,
+   "tokens": 3155
+  },
+  {
+   "id": "w10",
+   "question": "Is the Bronx the largest borough?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 12.79,
+   "tokens": 1863
+  },
+  {
+   "id": "w11",
+   "question": "How much rent can my landlord charge?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 12.65,
+   "tokens": 1521
+  },
+  {
+   "id": "w12",
+   "question": "Will overdue repairs go down next year?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 12.66,
+   "tokens": 3390
+  }
+ ]
+}

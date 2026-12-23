@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -105,7 +105,7 @@ def download(source: Source, folder: Path, before: str, get: Fetch = fetch, page
 
 def snapshot(day: str, root: Path = RAW, get: Fetch = fetch, sources: dict[str, Source] = SOURCES) -> dict:
     """Download every source, compare the counts with the city's, and write the list that closes the copy."""
-    folder = root / day
+    folder = root / as_date(day).isoformat()
     if (folder / "manifest.json").exists():
         raise FileExistsError(f"The copy of {day} is finished. It is never changed.")
 
@@ -150,6 +150,13 @@ def check(day: str, root: Path = RAW) -> list[str]:
         if len(seen) != rows:
             problems.append(f"{name}: {rows - len(seen):,} repeated numbers")
     return problems
+
+
+def as_date(day: str) -> date:
+    try:
+        return date.fromisoformat(day)
+    except ValueError:
+        raise ValueError(f"The day given to this step is not a date like 2026-12-23: {day!r}") from None
 
 
 def today() -> str:

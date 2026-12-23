@@ -74,7 +74,7 @@ def load(spark: SparkSession, settings: Settings, day: str, start_over: bool = F
     """Loading the newest copy again gives the same result. An older one is refused: history only moves forward."""
     now = datetime.now(UTC)
     report = RunReport(now.strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:6], day, now.isoformat())
-    copy_day, folder, stage = date.fromisoformat(day), Path(settings.raw_dir, day), "start"
+    copy_day, folder, stage = download.as_date(day), Path(settings.raw_dir, day), "start"
 
     @contextmanager
     def timed(name: str):

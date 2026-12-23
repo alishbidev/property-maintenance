@@ -67,7 +67,21 @@ def test_ask_opens_without_reading_anything(monkeypatch):
     assert not open_page("ask", monkeypatch).error
 
 
-@pytest.mark.parametrize("name", ["late_repairs", "cost_changes"])
+def test_failed_runs_lists_only_this_project(monkeypatch):
+    from property_ai import evidence
+    runs = [evidence.FailedRun(1, "property-daily", "load", "today"), evidence.FailedRun(2, "another-job", "x", "today")]
+    monkeypatch.setattr(evidence, "recent_failures", lambda client, limit: runs)
+    page = open_page("failed_runs", monkeypatch)
+    assert page.selectbox[0].options == ["today · property-daily · load"]
+    monkeypatch.setattr(evidence, "recent_failures", lambda client, limit: runs[1:])
+    assert "None of this project's jobs failed" in open_page("failed_runs", monkeypatch).success[0].value
+
+
+def test_documents_opens(monkeypatch):
+    assert not open_page("documents", monkeypatch).error
+
+
+@pytest.mark.parametrize("name", ["late_repairs", "cost_changes", "failed_runs"])
 def test_a_lost_connection_is_explained(name, monkeypatch):
     def broken():
         raise ConnectionError

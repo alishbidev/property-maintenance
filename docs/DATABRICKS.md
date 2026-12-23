@@ -46,3 +46,5 @@ databricks bundle destroy -t dev
 databricks schemas delete workspace.property --force
 ```
 
+If you made a separate login for the app, delete it with `.venv\Scripts\python -m property_ai.app_login remove`, then delete the section `[property-app]` from the file `.databrickscfg` in your user folder. On your computer, delete the project folder: the copies, tables and logs are all inside it, in `data`.
+

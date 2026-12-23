@@ -1,0 +1,160 @@
+{
+ "at": "2026-12-23T17:35:10+00:00",
+ "split": "test2",
+ "model": "databricks-qwen3-next-80b-a3b-instruct",
+ "passed": "6/10",
+ "covered": "2/6",
+ "not_covered": "4/4",
+ "search_found_the_document": "6/6",
+ "median_seconds": 12.58,
+ "tokens": 26475,
+ "results": [
+  {
+   "id": "u01",
+   "question": "Are buildings in Queens included?",
+   "covered": true,
+   "passed": false,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 10.05,
+   "tokens": 3204
+  },
+  {
+   "id": "u02",
+   "question": "Can two people use the app at the same time with their own accounts?",
+   "covered": true,
+   "passed": false,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 11.7,
+   "tokens": 2850
+  },
+  {
+   "id": "u03",
+   "question": "Can I compare the cost of October 2026 with September 2026?",
+   "covered": true,
+   "passed": false,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 13.46,
+   "tokens": 2976
+  },
+  {
+   "id": "u04",
+   "question": "Which level is the most dangerous?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "Level C is the most dangerous, as it is described as 'immediately hazardous'.",
+   "sources": [
+    {
+     "label": "App guide → Late repairs",
+     "path": "docs/APP.md",
+     "quote": "The city's danger levels are A (not hazardous), B (hazardous) and C (immediately hazardous). Level I is information only."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 8.29,
+   "tokens": 2340
+  },
+  {
+   "id": "u05",
+   "question": "Can I use the free edition for my company's paid service?",
+   "covered": true,
+   "passed": false,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 15.25,
+   "tokens": 2001
+  },
+  {
+   "id": "u06",
+   "question": "Does the final price of an order show later changes?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the final price does not show later changes because the field for those changes is zero in every row and remains empty.",
+   "sources": [
+    {
+     "label": "Data report → Smaller points",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "Later price changes are missing. The city's guide says they exist, but the field is zero in every row, so final cost may differ."
+    },
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "Cost is the amount first agreed. The city's field for later price changes is empty."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 7.71,
+   "tokens": 2646
+  },
+  {
+   "id": "u07",
+   "question": "Which contractor did the most work?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 15.06,
+   "tokens": 3225
+  },
+  {
+   "id": "u08",
+   "question": "Is the tap water in the Bronx safe to drink?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 14.94,
+   "tokens": 2202
+  },
+  {
+   "id": "u09",
+   "question": "What is the average age of the tenants?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 14.33,
+   "tokens": 1896
+  },
+  {
+   "id": "u10",
+   "question": "How much will repairs cost in 2028?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 10.23,
+   "tokens": 3135
+  }
+ ]
+}

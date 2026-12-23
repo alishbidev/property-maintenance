@@ -1,0 +1,236 @@
+{
+ "at": "2026-12-23T17:40:39+00:00",
+ "split": "test3",
+ "model": "databricks-qwen3-next-80b-a3b-instruct",
+ "passed": "13/14",
+ "covered": "6/7",
+ "not_covered": "7/7",
+ "search_found_the_document": "7/7",
+ "median_seconds": 13.515,
+ "tokens": 42612,
+ "results": [
+  {
+   "id": "v01",
+   "question": "Is Manhattan in the data?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, only the Bronx is included in the data.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The Bronx only. Other boroughs need their own download and a new look at the data."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 9.69,
+   "tokens": 2936
+  },
+  {
+   "id": "v02",
+   "question": "Can I see how the number of overdue repairs developed during 2024?",
+   "covered": true,
+   "passed": false,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": true,
+   "attempts": 3,
+   "seconds": 19.75,
+   "tokens": 3943
+  },
+  {
+   "id": "v03",
+   "question": "Can my colleagues log in to the app?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the app has no user accounts.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The app runs on one computer, for one person. It has no user accounts."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 13.65,
+   "tokens": 2925
+  },
+  {
+   "id": "v04",
+   "question": "Does the project run on Microsoft Azure?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "The project does not run on Microsoft Azure because there is no Azure version, and it would require a paid subscription.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "There is no Azure version. It would need a paid subscription."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 7.83,
+   "tokens": 2549
+  },
+  {
+   "id": "v05",
+   "question": "Does the data show which flats are vacant?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the data does not include information about empty homes.",
+   "sources": [
+    {
+     "label": "Data report → Can it answer the questions?",
+     "path": "docs/DATA_REPORT.md",
+     "quote": "How many homes are empty? | **No** | Not in the data"
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 15.97,
+   "tokens": 2882
+  },
+  {
+   "id": "v06",
+   "question": "May I use Databricks' free edition for commercial work?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, you may not use Databricks' free edition for commercial work. It is explicitly for non-commercial use only.",
+   "sources": [
+    {
+     "label": "Run it on Databricks",
+     "path": "docs/DATABRICKS.md",
+     "quote": "The free edition is enough. It is for non-commercial use, and all projects in it share one daily allowance."
+    },
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "Databricks' free edition is for non-commercial use."
+    }
+   ],
+   "source_found": true,
+   "attempts": 1,
+   "seconds": 8.4,
+   "tokens": 2587
+  },
+  {
+   "id": "v07",
+   "question": "Can the history go back to before December 2026?",
+   "covered": true,
+   "passed": true,
+   "status": "answered",
+   "answer": "No, the history starts on 23 December 2026.",
+   "sources": [
+    {
+     "label": "Release checklist → Known limits",
+     "path": "docs/RELEASE_CHECKLIST.md",
+     "quote": "The city shows only today's status, so the history starts on 23 December 2026."
+    }
+   ],
+   "source_found": true,
+   "attempts": 2,
+   "seconds": 15.86,
+   "tokens": 3474
+  },
+  {
+   "id": "v08",
+   "question": "Which landlord has the most violations?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 14.65,
+   "tokens": 3273
+  },
+  {
+   "id": "v09",
+   "question": "How many rats live in the Bronx?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 14.58,
+   "tokens": 2169
+  },
+  {
+   "id": "v10",
+   "question": "Can the app book a repair for me?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 13.77,
+   "tokens": 3254
+  },
+  {
+   "id": "v11",
+   "question": "Is my own building safe to live in?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 13.26,
+   "tokens": 2921
+  },
+  {
+   "id": "v12",
+   "question": "Can I appeal a violation online?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 13.38,
+   "tokens": 3184
+  },
+  {
+   "id": "v13",
+   "question": "How many overdue violations does Queens have?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 13.35,
+   "tokens": 3303
+  },
+  {
+   "id": "v14",
+   "question": "What will the city spend on demolitions next month?",
+   "covered": false,
+   "passed": true,
+   "status": "not_covered",
+   "answer": "The documents don't cover that.",
+   "sources": [],
+   "source_found": null,
+   "attempts": 2,
+   "seconds": 11.65,
+   "tokens": 3212
+  }
+ ]
+}
