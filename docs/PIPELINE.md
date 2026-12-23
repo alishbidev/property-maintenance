@@ -3,8 +3,9 @@
 **Audience:** anyone who runs the pipeline or uses its tables.
 
 ```powershell
-.venv\Scripts\python -m property_platform load   # load the newest downloaded copy, then print the main results
-.venv\Scripts\python -m property_platform show   # print the results again
+.venv\Scripts\python -m property_platform load      # load every copy that isn't loaded yet, then print the main results
+.venv\Scripts\python -m property_platform show      # print the results again
+.venv\Scripts\python -m property_platform rebuild   # start the tables over from all saved copies
 ```
 
 A load takes one to two minutes and needs Java 17. Some Spark messages at the start mention `winutils` or a missing path. They are harmless.
@@ -20,7 +21,7 @@ Each step publishes its tables only after its checks pass. If a check fails, the
 
 ## The tables
 
-They are in `data/tables`, outside Git.
+On your computer they are in `data/tables`, outside Git. On Databricks they are in the schema `workspace.property`.
 
 | Table | One row per |
 | --- | --- |
@@ -32,7 +33,8 @@ They are in `data/tables`, outside Git.
 | `gold_violation_changes` | Copy, danger level and kind of change |
 | `gold_monthly_cost` | Month, kind of work and community board |
 | `gold_cost_changes` | Settled month and kind of work: what it added or took away |
-| `loaded_copies`, `pipeline_runs` | Load; failed loads are in `pipeline_runs` only |
+| `loaded_copies` | Copy that is in the history |
+| `pipeline_runs` | Load, including failed ones |
 
 ## How history works
 
@@ -41,6 +43,7 @@ A version is valid from the copy of `valid_from` up to, but not including, the c
 - **The first copy is only a starting point.** Changes appear from the second copy on. If days are skipped, a change is dated to the next copy.
 - **"No longer listed"** means a record is missing from the newer copy. For violations from before 2024, it most likely means closed, because we download only the open ones.
 - **Loading the newest copy again** gives the same result. An older copy is refused.
+- **A missed copy is caught up:** a load takes every waiting copy, oldest first. If one of them can't be loaded, it blocks the newer ones. `load --day` with a newer day skips it.
 
 ## The rules
 
@@ -59,7 +62,7 @@ They come from the [data report](DATA_REPORT.md).
 
 ## Why it is built this way
 
-- **Spark,** so that the same code can run on Databricks in stage 3. That hasn't been tried yet.
+- **Spark,** so that the same code runs on a computer and [on Databricks](DATABRICKS.md).
 - **No separate raw tables.** The downloaded files never change and have fingerprints, so they serve that purpose.
 - **A bad value stops the load** instead of being set aside. A row set aside would look like a violation that had disappeared, and the history would be wrong.
 - **Full copies, not only changes.** The city doesn't publish what changed, so we compare whole copies.

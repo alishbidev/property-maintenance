@@ -2,7 +2,7 @@
 
 Which repairs are overdue in New York City housing, where, what did they cost, and why did the cost change? Built from the city's public records, starting with the Bronx.
 
-**Status:** stage 2 of 5. The pipeline runs on one computer. There are no Databricks jobs or app pages yet.
+**Status:** stage 3 of 5. The pipeline runs on one computer and on Databricks. There are no app pages yet.
 
 ## Get the data
 
@@ -32,6 +32,7 @@ This needs Java 17 and takes one to two minutes. It builds the tables and prints
 
 - [Data report](docs/DATA_REPORT.md): what the data can and can't say, and the rules that follow from it
 - [Pipeline guide](docs/PIPELINE.md): the steps, tables, history and checks
+- [Run it on Databricks](docs/DATABRICKS.md): the two jobs, how to compare results, and how to remove everything
 
 ## Source and terms
 

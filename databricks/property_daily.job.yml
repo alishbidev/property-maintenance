@@ -1,0 +1,36 @@
+# Downloads today's copy from the city and adds it to the tables and their history.
+#   databricks bundle run property_daily -t dev
+resources:
+  jobs:
+    property_daily:
+      name: property-daily
+      max_concurrent_runs: 1
+      # A hung run is stopped after an hour, so it fails and sends the alert too.
+      timeout_seconds: 3600
+      email_notifications:
+        on_failure: ["${var.alert_email}"]
+      notification_settings:
+        no_alert_for_canceled_runs: true
+      # Not scheduled: runs only when started. Add a schedule block when wanted.
+      parameters:
+        - {name: schema, default: "${var.schema}"}  # another schema gives a separate trial area
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ../dist/*.whl
+      tasks:
+        - task_key: download
+          environment_key: default
+          python_wheel_task:
+            package_name: property_maintenance
+            entry_point: property-pipeline
+            parameters: [download, --env, databricks, --catalog, "${var.catalog}", --schema, "{{job.parameters.schema}}"]
+        - task_key: load
+          depends_on: [{task_key: download}]
+          environment_key: default
+          python_wheel_task:
+            package_name: property_maintenance
+            entry_point: property-pipeline
+            parameters: [load, --env, databricks, --catalog, "${var.catalog}", --schema, "{{job.parameters.schema}}"]

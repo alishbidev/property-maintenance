@@ -21,6 +21,18 @@ from pyspark.sql import DataFrame, SparkSession
 from property_platform.config import Settings
 
 
+def ensure_namespace(spark: SparkSession, settings: Settings) -> None:
+    """Create the schema and the volume for the downloaded copies if they are missing (Databricks only)."""
+    if settings.env == "databricks":
+        spark.sql(f"CREATE SCHEMA IF NOT EXISTS {settings.table_root}")
+        spark.sql(f"CREATE VOLUME IF NOT EXISTS {settings.table_root}.raw")
+
+
+def published(df: DataFrame, settings: Settings, name: str) -> DataFrame:
+    """The table just written. Databricks can't cache, and reading the table saves computing it again."""
+    return df.sparkSession.table(settings.table_ref(name)) if settings.env == "databricks" else df
+
+
 def cache(df: DataFrame, settings: Settings) -> DataFrame:
     """Cache locally; serverless compute does not support ``cache()``/``persist()``, so it is a no-op there."""
     return df if settings.env == "databricks" else df.cache()

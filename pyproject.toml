@@ -10,7 +10,10 @@ requires-python = ">=3.12"
 dependencies = ["pandas>=2.2", "pyarrow>=17"]  # not pyspark: Databricks brings its own
 
 [project.optional-dependencies]
-dev = ["pyspark>=4.0,<5", "pytest>=8", "ruff>=0.6"]
+dev = ["build>=1.2", "pyspark>=4.0,<5", "pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+property-pipeline = "property_platform.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

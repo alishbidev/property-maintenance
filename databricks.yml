@@ -1,0 +1,24 @@
+# Databricks bundle: two serverless jobs, kept apart from other projects by their own schema.
+# No credentials here: the CLI uses your own `databricks auth login` profile.
+bundle:
+  name: property-maintenance
+
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: workspace
+  schema:
+    description: Schema for all tables and downloaded copies of this project
+    default: property
+  alert_email:
+    description: Who is emailed when a job fails (default is whoever deploys)
+    default: ${workspace.current_user.userName}
+
+include:
+  - databricks/*.job.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    # host comes from your CLI profile (databricks auth login); it is not stored in Git.

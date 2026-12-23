@@ -3,6 +3,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
+build/
+dist/
+.databricks/
 # City data is downloaded, never committed.
 /data/
 .env

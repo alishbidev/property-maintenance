@@ -22,6 +22,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from property_platform.sources import SITE, SOURCES, Source
 
@@ -151,8 +152,17 @@ def check(day: str, root: Path = RAW) -> list[str]:
     return problems
 
 
+def today() -> str:
+    """The date in New York. The city's day is not over yet when a computer elsewhere already shows the next date."""
+    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def finished(root: Path = RAW) -> list[str]:
+    return sorted(p.parent.name for p in root.glob("*/manifest.json"))
+
+
 def latest(root: Path = RAW) -> str:
-    days = sorted(p.parent.name for p in root.glob("*/manifest.json"))
+    days = finished(root)
     if not days:
         raise FileNotFoundError("There is no finished copy yet. Run: python -m property_platform.download get")
     return days[-1]
@@ -164,7 +174,7 @@ def main() -> int:
     parser.add_argument("--day", help="YYYY-MM-DD. For get: today, or the day of the copy to continue.")
     options = parser.parse_args()
     if options.what == "get":
-        snapshot(options.day or datetime.now().date().isoformat())
+        snapshot(options.day or today())
     day = options.day or latest()
     problems = check(day)
     print("\n".join(problems) if problems else f"OK: the copy of {day} is complete and unchanged.")

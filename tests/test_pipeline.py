@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 
 from property_platform import config, pipeline, storage
-from property_platform.__main__ import show
+from property_platform.__main__ import show, totals
 from property_platform.quality import QualityGateError
 
 DONE = {"violationstatus": "Close", "currentstatus": "VIOLATION CLOSED"}
@@ -79,6 +79,19 @@ def test_three_copies(spark, settings, save_copy, read):
         pipeline.load(spark, settings, FIRST)
     runs = read(config.RUNS, "started_at")
     assert [r["status"] for r in runs] == ["succeeded"] * 4 + ["failed"] and runs[-1]["failed_stage"] == "copy"
+
+
+def test_catch_up_loads_what_is_waiting_and_rebuild_starts_over(spark, settings, save_copy, read):
+    save_copy(FIRST, violations=ONE)
+    save_copy(SECOND, violations=TWO)
+    assert [r.copy_day for r in pipeline.catch_up(spark, settings)] == [FIRST, SECOND]
+    before = sorted(map(str, read(config.VIOLATION_HISTORY)))
+    assert len(before) == 11  # seven violations, of which four changed
+    assert [r.copy_day for r in pipeline.catch_up(spark, settings, rebuild=True)] == [FIRST, SECOND]
+    assert sorted(map(str, read(config.VIOLATION_HISTORY))) == before
+    assert [str(r["copy_day"]) for r in read(config.COPIES)] == [FIRST, SECOND]
+    assert [r.copy_day for r in pipeline.catch_up(spark, settings)] == [SECOND], "nothing waiting: the newest again"
+    assert totals(spark, settings).count("\n") == 13
 
 
 def order(amount, created, **changed):

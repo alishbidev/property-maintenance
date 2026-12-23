@@ -40,3 +40,7 @@ class Settings:
 def local_settings(base: Path | None = None) -> Settings:
     base = base or RAW.parent
     return Settings("local", str(base / "raw"), str(base / "tables"))
+
+
+def databricks_settings(catalog: str = "workspace", schema: str = "property") -> Settings:
+    return Settings("databricks", f"/Volumes/{catalog}/{schema}/raw/copies", f"{catalog}.{schema}")

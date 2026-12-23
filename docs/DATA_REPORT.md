@@ -69,7 +69,7 @@ From February to March 2026, cost rose by $290,969: lead paint removal $101,114,
 - **17% of reported problems are marked as duplicates.** Counts of problems leave them out.
 - **Every violation has a repair category,** using the city's list of order numbers.
 - **1,018 older violations have a due date before their inspection date.** All were inspected before 2008. They count as overdue either way.
-- **Some records arrive late.** The newest violation is from 21 December, a day behind the newest complaint.
+- **Some records arrive late.** The newest violation is from 21 December, a day behind the newest complaint. A second download on 23 December had 1,188 more problems than one a few hours earlier, all received before that day. The next copy picks up such rows.
 
 ## Rules for the next stages
 

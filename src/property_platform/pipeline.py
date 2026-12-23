@@ -48,10 +48,29 @@ def loaded_days(spark: SparkSession, settings: Settings) -> list[date]:
     if not storage.table_exists(spark, settings, config.COPIES):
         return []
     rows = storage.read_table(spark, settings, config.COPIES).select("copy_day").distinct().collect()
-    return sorted(date.fromisoformat(r.copy_day) for r in rows)
+    return sorted(date.fromisoformat(str(r.copy_day)) for r in rows)
 
 
-def load(spark: SparkSession, settings: Settings, day: str) -> RunReport:
+def _write_loaded_days(spark: SparkSession, settings: Settings, days: list[date]) -> None:
+    listed = ", ".join(f"DATE'{day}'" for day in days) or "CAST(NULL AS DATE)"
+    storage.write_table(spark.sql(f"SELECT copy_day FROM (SELECT explode(array({listed})) AS copy_day) "
+                                  "WHERE copy_day IS NOT NULL"), settings, config.COPIES)
+
+
+def catch_up(spark: SparkSession, settings: Settings, rebuild: bool = False) -> list[RunReport]:
+    """Load every finished copy that isn't loaded yet, oldest first. With none waiting, load the newest one again.
+
+    `rebuild` starts over from the first copy, for example after a rule has changed.
+    """
+    copies = download.finished(Path(settings.raw_dir))
+    if not copies:
+        raise FileNotFoundError("There is no finished copy to load.")
+    loaded = [] if rebuild else loaded_days(spark, settings)
+    waiting = [day for day in copies if not loaded or date.fromisoformat(day) > loaded[-1]] or copies[-1:]
+    return [load(spark, settings, day, start_over=rebuild and number == 0) for number, day in enumerate(waiting)]
+
+
+def load(spark: SparkSession, settings: Settings, day: str, start_over: bool = False) -> RunReport:
     """Loading the newest copy again gives the same result. An older one is refused: history only moves forward."""
     now = datetime.now(UTC)
     report = RunReport(now.strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:6], day, now.isoformat())
@@ -78,7 +97,7 @@ def load(spark: SparkSession, settings: Settings, day: str) -> RunReport:
 
     try:
         with timed("copy"):
-            days = loaded_days(spark, settings)
+            days = [] if start_over else loaded_days(spark, settings)
             if days and copy_day < days[-1]:
                 raise ValueError(f"The copy of {days[-1]} is already loaded. An older one ({day}) can't be added after it.")
             wrong = download.check(day, Path(settings.raw_dir))
@@ -100,15 +119,19 @@ def load(spark: SparkSession, settings: Settings, day: str) -> RunReport:
                 found += quality.unreadable_checks(kind, [raw[s] for s in FROM[kind]], READABLE[kind])
             gate(found + quality.link_checks(tables))
             publish({SILVER[kind]: table for kind, table in tables.items()})
+            tables = {kind: storage.published(table, settings, SILVER[kind]) for kind, table in tables.items()}
 
         with timed("history"):
             versions, found = {}, []
             for kind, name in HISTORY.items():
-                old = storage.read_table(spark, settings, name) if storage.table_exists(spark, settings, name) else None
+                old = storage.read_table(spark, settings, name) if days else None
                 versions[kind] = storage.cache(history.apply_copy(old, tables[kind], kind, copy_day), settings)
                 found += quality.history_checks(kind, versions[kind], tables[kind], copy_day)
             gate(found)
+            if not days:  # from here until the end no copy counts as loaded, so a crash can't leave a list that is wrong
+                _write_loaded_days(spark, settings, [])
             publish({HISTORY[kind]: table for kind, table in versions.items()})
+            versions = {kind: storage.published(table, settings, HISTORY[kind]) for kind, table in versions.items()}
 
         with timed("results"):
             days = sorted({*days, copy_day})
@@ -124,8 +147,7 @@ def load(spark: SparkSession, settings: Settings, day: str) -> RunReport:
                      config.VIOLATION_CHANGES: results.violation_changes(versions["violations"], days[0])})
             for table in (*tables.values(), *versions.values(), cost):
                 storage.release(table, settings)
-        storage.append_records(spark, settings, config.COPIES, [{"copy_day": day, "run_id": report.run_id}],
-                               "copy_day string, run_id string")
+        _write_loaded_days(spark, settings, days)
         report.status = "succeeded"
     except Exception as error:  # recorded, then raised again so that the run fails visibly
         report.status, report.failed_stage = "failed", stage
