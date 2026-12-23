@@ -20,7 +20,7 @@ Everything goes into the schema `workspace.property`. The downloaded copies are 
 | `property-daily` | Downloads today's copy from the city, then loads every copy that isn't loaded yet | `databricks bundle run property_daily -t dev` |
 | `property-rebuild` | Builds all tables again from every saved copy, for example after a rule has changed | `databricks bundle run property_rebuild -t dev` |
 
-- **Neither job has a schedule.** They run only when you start them.
+- **The daily job runs every evening at 9 p.m. New York time.** To stop it, open the job in Databricks and choose **Pause** under Schedules, or set `pause_status: PAUSED` in `databricks/property_daily.job.yml` and deploy again. The rebuild job runs only when you start it.
 - **"Today" is the date in New York.** The copy holds records up to the day before.
 - **Running the daily job twice on one day is safe.** A finished copy is not downloaded again.
 - **A daily run takes about 8 minutes** and saves about 36 MB.

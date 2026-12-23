@@ -11,7 +11,12 @@ resources:
         on_failure: ["${var.alert_email}"]
       notification_settings:
         no_alert_for_canceled_runs: true
-      # Not scheduled: runs only when started. Add a schedule block when wanted.
+      # Late in the evening, so the city has published its daily update. "Today" in the code is New York's date too.
+      # Written out as unpaused, because development mode pauses every schedule that doesn't say so.
+      schedule:
+        quartz_cron_expression: "0 0 21 * * ?"
+        timezone_id: America/New_York
+        pause_status: UNPAUSED
       parameters:
         - {name: schema, default: "${var.schema}"}  # another schema gives a separate trial area
       environments:
