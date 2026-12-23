@@ -123,4 +123,6 @@ Optional. Without it, the app uses your own login, which could change tables. Th
 .venv\Scripts\python -m property_ai.app_login check   # prove what it can and can't do
 ```
 
-Restart the app afterwards. `app_login remove` deletes the login again. This has not been run for this project yet; the same code is in use in another one.
+Restart the app afterwards. `app_login remove` deletes the login again.
+
+Checked on 23 December 2026: the login can read the eight tables that the pages use. It was refused changing, adding and deleting rows, making a table, and reading single violations, the history, another project's tables and the billing records. It still works after the daily job has rewritten the tables. The key stops working after a year: delete the login and the `[property-app]` section, then run the three commands again.
