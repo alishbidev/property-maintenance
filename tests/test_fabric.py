@@ -17,7 +17,7 @@ delta = pytest.importorskip("delta", reason="needs the delta-spark package, inst
 
 from pyspark.sql import SparkSession  # noqa: E402
 
-from property_platform import config, download, pipeline, storage, weather  # noqa: E402
+from property_platform import config, pipeline, storage, weather  # noqa: E402
 from property_platform.__main__ import totals  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,14 +83,19 @@ def test_the_notebook_runs_from_the_wheel_and_a_failure_is_not_hidden(spark, tmp
     cells = ["".join(c["source"]) for c in json.loads((ROOT / "fabric" / "property_daily.ipynb").read_text("utf-8"))["cells"]
              if c["cell_type"] == "code"]
     monkeypatch.setattr(sys, "path", list(sys.path))
-    monkeypatch.setattr(download, "today", lambda: DAY)
     weather.snapshot(DAY, files / "raw" / "weather", lambda _: weather_text(every_day()))
     spark.sql("DROP SCHEMA IF EXISTS property CASCADE")
+    for name in [n for n in sys.modules if n.split(".")[0] == "property_platform"]:
+        monkeypatch.delitem(sys.modules, name)  # so that the notebook has to import the package it unpacked
     place = {}
-    for cell in cells:
+    exec(cells[0], place)
+    unpacked = {name: sys.modules[f"property_platform.{name}"] for name in ("download", "weather")}
+    assert Path(unpacked["weather"].__file__).is_relative_to(place["folder"])
+    monkeypatch.setattr(unpacked["download"], "today", lambda: DAY)
+    for cell in cells[1:]:
         exec(cell, place)
-    assert spark.table("property.gold_heat_by_month").count() == 11
-    monkeypatch.setattr(download, "today", lambda: "2025-02-02")
-    monkeypatch.setattr(weather, "snapshot", lambda *_: (_ for _ in ()).throw(OSError("no connection")))
+    assert spark.table("property.gold_heat_by_month").count() == 9  # January to May, October to December, January
+    monkeypatch.setattr(unpacked["download"], "today", lambda: "2025-02-02")
+    monkeypatch.setattr(unpacked["weather"], "snapshot", lambda *_: (_ for _ in ()).throw(OSError("no connection")))
     with pytest.raises(RuntimeError, match="weather failed: no connection"):
         exec(cells[3], place)
