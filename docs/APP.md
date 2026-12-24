@@ -102,6 +102,7 @@ All questions, failures and answers are in `evals/`.
 | Fifth set, about the weather and Fabric guides | **8 of 9** | |
 
 - **After the weather and Fabric guides were added,** all sets were scored again: 25 of 26, 8 of 10, 13 of 14 and 12 of 12. The second set lost one. The failed runs page, which got one new cause, kept its scores.
+- **After the new front page and walkthrough (24 December),** all sets were scored again. The fourth set lost one (11 of 12), and the others kept their scores.
 - **What went wrong at first:** the page said "the documents don't cover that" to questions whose answer is "no, that is a stated limit", such as whether Queens is included. Two fixes failed on the next set. The third worked: the AI looks at the stated limits separately, and code accepts its "no" only with a correct quote.
 - **What remains:** it still misses some questions about older months. One "no" was right but gave the wrong reason. Read the quote.
 - **It never answered a question that the documents don't cover,** in 26 such questions.
